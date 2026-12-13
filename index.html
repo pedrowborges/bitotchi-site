@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitotchi · You watch it, it watches you!</title>
+<meta name="description" content="Bitotchi is a tiny pixel pet that lives on your desktop and your phone. Care for it, focus with it, plan your day and play together.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- top bar -->
+<header class="top">
+  <a class="logo" href="#top">BITOTCHI</a>
+  <div class="top-right">
+    <span class="soon">Soon on iOS, Android &amp; itch.io</span>
+    <a class="pbtn pink small" href="#download">Download</a>
+  </div>
+</header>
+
+<!-- 0 · hero -->
+<section class="hero" id="top">
+  <div class="sky" aria-hidden="true">
+    <canvas class="cloud" data-speed=".15" style="left:6%;top:18%"></canvas>
+    <canvas class="cloud" data-speed=".3" style="right:8%;top:10%"></canvas>
+    <canvas class="cloud small" data-speed=".45" style="left:18%;top:62%"></canvas>
+    <canvas class="cloud small" data-speed=".25" style="right:16%;top:70%"></canvas>
+  </div>
+  <p class="intro" data-speed=".1">A tiny pixel pet<br>for your desktop and your phone</p>
+  <h1 class="big" data-speed=".35"><span>BITOTCHI</span></h1>
+  <div class="phone hero-phone" data-speed=".18"><img src="img/screen-care.png" alt="The Bitotchi app on iPhone: need bars, the island and the Shop button"></div>
+  <div class="hero-island" data-speed="-.08">
+    <img src="img/island.png" alt="" class="island-img">
+    <div class="stage island-stage" data-mode="watch" data-races="Volt"></div>
+  </div>
+  <p class="tagline">You watch it,<br><em>it watches you!</em></p>
+  <a class="scroll-hint" href="#care">How it works</a>
+</section>
+
+<!-- 01 · care -->
+<section class="feat" id="care">
+  <div class="ghost" data-drift="1">CARE</div>
+  <div class="feat-row">
+    <div class="phone" data-speed=".08"><img src="img/screen-care.png" alt="Care page: hunger, thirst, charge, Feed and Drink"></div>
+    <div class="copy">
+      <span class="num">01.</span>
+      <h2>Care<br>for it</h2>
+      <p>Your Bitbot gets hungry, thirsty and low on charge. Feed it the food it loves, keep it warm, clean and in the sun, and it grows happy with you.</p>
+    </div>
+  </div>
+  <div class="stage ground" data-mode="follow" data-races="Sprout,Drip"></div>
+</section>
+
+<!-- 02 · focus -->
+<section class="feat flip" id="focus">
+  <div class="ghost" data-drift="-1">FOCUS</div>
+  <div class="feat-row">
+    <div class="copy">
+      <span class="num">02.</span>
+      <h2>Focus<br>with it</h2>
+      <p>Start a focus session and your Bitbot plays with its toy while you work. Tilt your phone and watch it slide away. It always finds its way back.</p>
+    </div>
+    <div class="phones">
+      <div class="phone" data-speed=".12"><img src="img/screen-focus.png" alt="Focus page: a 50 minute timer, toy and sleep time"></div>
+      <div class="phone back" data-speed=".22"><img src="img/screen-play.png" alt="The Bitbot sliding with a ! sign when the phone is tilted"></div>
+    </div>
+  </div>
+  <div class="stage ground" data-mode="follow" data-races="Ember"></div>
+</section>
+
+<!-- 03 · plan -->
+<section class="feat" id="plan">
+  <div class="ghost" data-drift="1">PLAN</div>
+  <div class="feat-row">
+    <div class="phone" data-speed=".1"><img src="img/screen-tasks.png" alt="Tasks page: the day timeline with tasks and calendar events"></div>
+    <div class="copy">
+      <span class="num">03.</span>
+      <h2>Plan<br>your day</h2>
+      <p>Your tasks and calendar on one timeline. When something is about to start, your Bitbot holds up a sign, and every task you finish earns XP.</p>
+    </div>
+  </div>
+  <div class="stage ground" data-mode="follow" data-races="Volt,Sprout"></div>
+</section>
+
+<!-- 04 · play together -->
+<section class="feat games" id="play">
+  <div class="ghost" data-drift="-1">PLAY</div>
+  <div class="games-head">
+    <span class="num">04.</span>
+    <h2>Play together</h2>
+    <p>Four little games, played side by side with your Bitbot. Try two of them right here.</p>
+  </div>
+  <div class="cards">
+    <button class="card" data-game="ttt"><canvas data-icon="ttt"></canvas><b>Tic-tac-toe</b><small>play here</small></button>
+    <button class="card" data-game="memory"><canvas data-icon="memory"></canvas><b>Memory</b><small>play here</small></button>
+    <button class="card" data-game="fishing"><canvas data-icon="fishing"></canvas><b>Fishing</b><small>in the app</small></button>
+    <button class="card" data-game="catch"><canvas data-icon="catch"></canvas><b>Catch</b><small>in the app</small></button>
+  </div>
+  <div class="arena pbox">
+    <div class="arena-top">
+      <span class="arena-title" id="arenaTitle">TIC-TAC-TOE</span>
+      <span class="arena-score" id="arenaScore">You 0 · Pixel 0</span>
+    </div>
+    <div class="arena-bot"><div class="stage" id="arenaStage" data-mode="watch" data-races="Volt"></div></div>
+    <div class="board" id="board"></div>
+    <div class="arena-shot" id="arenaShot" hidden><div class="phone"><img id="arenaImg" src="img/screen-fish.png" alt=""></div></div>
+    <button class="pbtn foil" id="again">Play again</button>
+  </div>
+</section>
+
+<!-- 05 · make it yours -->
+<section class="feat flip" id="yours">
+  <div class="ghost" data-drift="1">YOURS</div>
+  <div class="feat-row">
+    <div class="copy">
+      <span class="num">05.</span>
+      <h2>Make it<br>yours</h2>
+      <p>Four races, each with its own favourite food and drink. Skins, shaders, toys, ornaments and island biomes in the Shop, and seasons with their own weather.</p>
+      <div class="races pbox">
+        <div class="stage races-stage" data-mode="line" data-races="Sprout,Ember,Drip,Volt"></div>
+        <small>click a Bitbot to change its look</small>
+      </div>
+    </div>
+    <div class="phone" data-speed=".12"><img src="img/screen-shop.png" alt="Shop: biomes, toys, skins and shaders"></div>
+  </div>
+</section>
+
+<!-- download -->
+<section class="download" id="download">
+  <div class="ghost" data-drift="-1">HELLO</div>
+  <h2>Adopt yours</h2>
+  <div class="stores">
+    <a class="pbtn foil store" href="#download" aria-disabled="true"><b>App Store</b><small>soon</small></a>
+    <a class="pbtn foil store" href="#download" aria-disabled="true"><b>Google Play</b><small>soon</small></a>
+    <a class="pbtn foil store" href="#download" aria-disabled="true"><b>itch.io</b><small>soon</small></a>
+  </div>
+  <form class="wait pbox" id="wait">
+    <label for="email">Join the waitlist</label>
+    <div class="wait-row">
+      <input id="email" type="email" required placeholder="you@email.com">
+      <button class="pbtn pink" type="submit">Join</button>
+    </div>
+    <p class="wait-ok" id="waitOk" hidden>You're on the list! Your Bitbot is waiting.</p>
+  </form>
+  <div class="stage ground" data-mode="follow" data-races="Sprout,Ember,Drip,Volt"></div>
+</section>
+
+<footer class="foot">
+  <span>© 2026 Bitotchi</span>
+  <nav><a href="#">Privacy</a><a href="#">Support</a><a href="#">Terms</a></nav>
+</footer>
+
+<script src="bitbot.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
