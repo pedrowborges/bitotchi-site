@@ -202,7 +202,22 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
   .phone { width: 250px; }
   .hero-phone { margin: -270px 0 0 -125px; }
 }
+/* first screen: each element fades in when the site opens, one after another (opacity only: parallax keeps translate) */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+header.top, .hero .sky, .hero .intro, .hero .big, .hero .hero-phone, .hero .hero-island, .hero .tagline, .hero .scroll-hint {
+  animation: fadeIn .9s ease-out both;
+}
+.hero .sky { animation-delay: 0s; }
+.hero .big { animation-delay: .15s; }
+.hero .hero-island { animation-delay: .4s; }
+.hero .hero-phone { animation-delay: .6s; }
+.hero .intro { animation-delay: .8s; }
+.hero .tagline { animation-delay: 1s; }
+header.top { animation-delay: 1.15s; }
+.hero .scroll-hint { animation-delay: 1.3s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .pbtn.foil, .pbtn.foil::after, .scroll-hint::after { animation: none; }
+  header.top, .hero > * { animation: none; }
 }
