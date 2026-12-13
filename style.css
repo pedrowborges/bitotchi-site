@@ -106,7 +106,7 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
   font-size: clamp(160px, 26vw, 420px); line-height: 1; color: rgba(205, 191, 224, .28); letter-spacing: .04em;
 }
 .copy { max-width: 360px; }
-.feat .ghost { font-size: clamp(240px, 40vw, 680px); }   /* the big words behind Care, Focus, Plan, Play, Yours */
+.feat .ghost, .download .ghost { font-size: clamp(240px, 40vw, 680px); }   /* the big words behind Care, Focus, Plan, Play, Yours */
 .ghost.right { left: auto; right: -2vw; }
 .ghost.center { left: 0; right: 0; text-align: center; }
 /* 01 · the desktop (notes editor + island, from the docs) with the phone in front */
