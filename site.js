@@ -7,7 +7,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, active: false };
 addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
 addEventListener("touchmove", (e) => { const t = e.touches[0]; mouse.x = t.clientX; mouse.y = t.clientY; mouse.active = true; }, { passive: true });
-document.addEventListener("mouseleave", () => { mouse.active = false; if (heroBot) heroBot.say("ask", 2); });
+document.addEventListener("mouseleave", () => { mouse.active = false; });
 
 /* ---------------- Bitbots in every section */
 const bots = [];
@@ -19,7 +19,9 @@ document.querySelectorAll(".stage[data-races]").forEach((stage) => {
     const n = races.length;
     const frac = mode === "line" ? (i + .5) / n : mode === "watch" ? .5 : .2 + .6 * (i + .5) / n;
     const u = stage.classList.contains("island-stage") ? 6 : 5;
-    const b = new Bot(stage, race, { mode, u, x: stage.clientWidth * frac, offset: (i - (n - 1) / 2) * 90 });
+    const hero = stage.classList.contains("island-stage");
+    const b = new Bot(stage, race, { mode, u, x: stage.clientWidth * frac, offset: (i - (n - 1) / 2) * 90,
+      rest: hero ? { eyes: "happy", mouth: "smile", bubble: "heart" } : null });   // hero: happy, with a heart
     b.frac = frac;
     bots.push(b);
     if (stage.classList.contains("island-stage")) heroBot = b;

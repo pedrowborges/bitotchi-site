@@ -131,6 +131,7 @@ class Bot {
   constructor(stage, race, opts = {}) {
     this.stage = stage; this.race = race; this.u = opts.u || 5; this.mode = opts.mode || "follow";
     this.offset = opts.offset || 0; this.skin = "Classic";
+    this.rest = opts.rest || null;                  // how it looks when nothing else is going on: {eyes, mouth, bubble}
     this.el = document.createElement("div"); this.el.className = "bot";
     this.cv = document.createElement("canvas");
     this.cv.width = W * this.u; this.cv.height = H * this.u;
@@ -191,9 +192,11 @@ class Bot {
     const hop = this.hopT >= 0 ? Math.round(Math.sin(Math.PI * this.hopT / .45) * 3) : 0;
     const top = drawBot(c, u, 8, H, this.race, {
       t: this.t, walk: this.walk, flip: this.flip, look: { x: this.look }, hop, skin: this.skin,
-      eyes: this.mood && this.mood.eyes, mouth: this.mood ? this.mood.mouth : (this.walk ? "o" : "smile"),
+      eyes: this.mood ? this.mood.eyes : this.rest && this.rest.eyes,
+      mouth: this.mood ? this.mood.mouth : this.rest && this.rest.mouth || (this.walk ? "o" : "smile"),
     });
-    if (this.bubble) drawBubble(c, u, 8, top - 1, this.bubble.icon);
+    const icon = this.bubble ? this.bubble.icon : this.rest && this.rest.bubble;
+    if (icon) drawBubble(c, u, 8, top - 1, icon);
   }
 }
 window.Bitbot = { Bot, drawBot, drawIcon, drawMap, rect, ICONS, RACES };
