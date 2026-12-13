@@ -72,13 +72,13 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .cloud { position: absolute; width: 180px; opacity: .9; }
 .cloud.small { width: 110px; }
 .intro { position: absolute; top: 15vh; margin: 0; text-align: center; color: var(--mute); font-size: 22px; }
-.big { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
+.big { position: absolute; top: calc(50% - 48px); left: 50%; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
 .big span { display: block; font-size: clamp(120px, 23vw, 400px); line-height: .8; color: var(--pink); text-shadow: .035em .035em 0 var(--pink-l); letter-spacing: .02em; }
 .hero-phone { position: absolute; top: 50%; left: 50%; margin: -300px 0 0 -150px; z-index: 2; }
-.hero-island { position: absolute; z-index: 3; left: calc(50% - 470px); top: calc(50% + 40px); width: 380px; }
+.hero-island { position: absolute; z-index: 3; left: calc(50% - 437px); top: calc(50% + 30px); width: 322px; }
 .island-img { width: 100%; }
-.hero-island .island-stage { position: absolute; left: 0; right: 0; top: -82px; height: 170px; }
-.tagline { position: absolute; z-index: 4; right: calc(50% - 520px); top: calc(50% + 150px); margin: 0; font: 46px/1 "Jersey 10", monospace; color: var(--ink); text-align: left; }
+.hero-island .island-stage { position: absolute; left: 0; right: 0; top: -95px; height: 170px; }
+.tagline { position: absolute; z-index: 4; left: calc(50% + 179px); top: calc(50% + 83px); line-height: 44px; margin: 0; font: 46px/1 "Jersey 10", monospace; color: var(--ink); text-align: left; }
 .tagline em { font-style: normal; color: var(--pink); }
 .scroll-hint { position: absolute; bottom: 7vh; left: 50%; transform: translateX(-50%); color: var(--mute); font-size: 16px; text-decoration: none; letter-spacing: .2em; text-transform: uppercase; }
 .scroll-hint::after { content: ""; display: block; width: 3px; height: 40px; margin: 10px auto 0; background: var(--line); animation: drip 1.6s steps(8) infinite; }
@@ -94,10 +94,10 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .copy { max-width: 360px; }
 .ghost.right { left: auto; right: -2vw; }
 /* 01 · the desktop (notes editor + island, from the docs) with the phone in front */
-.devices { position: relative; width: 660px; height: 640px; flex: none; }
-.devices .desk { position: absolute; right: 0; top: 40px; width: 620px; height: 400px; }
-.notes { position: absolute; left: 0; top: 0; width: 400px; height: 320px; }
-.desk-isl { position: absolute; left: 370px; top: 0; width: 250px; }
+/* as FigCraft 08 Website: editor 538 wide, phone (210) over its right edge, the island in front of the editor's bottom */
+.devices { position: relative; width: 640px; height: 546px; flex: none; }
+.notes { position: absolute; left: 0; top: 0; width: 538px; height: 430px; image-rendering: pixelated; }
+.desk-isl { position: absolute; left: 106px; top: 254px; width: 250px; z-index: 3; }
 .desk-isl img { width: 250px; }
 .desk-isl .stage { position: absolute; left: 0; right: 0; top: 12px; height: 120px; }
 .chips { display: flex; gap: 10px; justify-content: center; margin-bottom: 64px; }
@@ -106,7 +106,7 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .chip.time { --c: #8fe3c8; }
 .bars { display: flex; gap: 14px; justify-content: center; margin-top: 8px; }
 .bars i { display: block; width: 90px; height: 10px; background: linear-gradient(90deg, var(--c) var(--v), #fff var(--v)); box-shadow: 0 0 0 2px var(--line); }
-.devices .phone { position: absolute; left: -30px; top: 230px; width: 210px; padding: 7px; border-radius: 34px; }
+.devices .phone { position: absolute; left: 429px; top: 68px; width: 210px; padding: 7px; border-radius: 34px; z-index: 2; }
 .devices .phone img { border-radius: 28px; }
 .devices .phone::before { top: 14px; width: 70px; height: 20px; margin-left: -35px; }
 .num { display: block; font-size: 30px; color: var(--pink); }
@@ -195,9 +195,7 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
   .hero-island { left: 50%; margin-left: -230px; top: calc(50% + 120px); width: 300px; }
   .tagline { right: auto; left: 50%; transform: translateX(-50%); top: auto; bottom: 10vh; text-align: center; font-size: 38px; }
   .phones { width: 340px; height: 560px; }
-  .devices { width: 360px; height: 470px; }
-  .devices .desk { transform: scale(.55); transform-origin: top right; }
-  .devices .phone { width: 170px; top: 150px; right: 0; }
+  .devices { zoom: .55; }
   .phones .phone.back { left: 90px; }
   .phone { width: 250px; }
   .hero-phone { margin: -270px 0 0 -125px; }
