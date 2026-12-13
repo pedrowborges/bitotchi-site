@@ -157,7 +157,7 @@ function drawBubble(ctx, u, cx, by, icon) {
   drawIcon(ctx, u, icon, x + 2, y + 2);
 }
 
-const W = 16, H = 26;   // a bot's canvas in units (room above for its bubble and hops)
+const W = 16, H = 32;   // a bot's canvas in units (room above for its bubble and hops, so the sign is never cut)
 const SKIN_CYCLE = ["Classic", "Cotton", "Lilac", "Gold", "Bloom", "Tide", "Spark"];
 
 class Bot {
