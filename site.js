@@ -54,29 +54,37 @@ document.querySelectorAll("canvas.notes").forEach((cv) => {
   draw(); document.fonts && document.fonts.ready.then(draw);
 });
 
-/* ---------------- parallax (scroll) */
+/* ---------------- parallax: on scroll, and with the mouse (each layer shifts by its depth, eased) */
 const movers = [...document.querySelectorAll("[data-speed]")];
 const ghosts = [...document.querySelectorAll("[data-drift]")];
-function parallax() {
+const tilt = { x: 0, y: 0 };                          // the mouse's eased offset from the centre, -.5….5
+function parallax(dt = 0) {
+  if (mouse.active && !matchMedia("(hover: none)").matches) {
+    const k = Math.min(1, dt * 5);
+    tilt.x += (mouse.x / innerWidth - .5 - tilt.x) * k;
+    tilt.y += (mouse.y / innerHeight - .5 - tilt.y) * k;
+  }
   const sy = scrollY;
   for (const el of movers) {
     const sec = el.closest("section");
     const base = sec.offsetTop - (sec.id === "top" ? 0 : innerHeight * .3);
-    el.style.translate = `0 ${Math.round((sy - base) * -parseFloat(el.dataset.speed))}px`;
+    const sp = parseFloat(el.dataset.speed);
+    const mx = tilt.x * -240 * sp, my = tilt.y * -160 * sp;     // deeper layers (bigger speed) move more
+    el.style.translate = `${Math.round(mx)}px ${Math.round((sy - base) * -sp + my)}px`;
   }
   for (const el of ghosts) {
     const sec = el.closest("section");
     const p = (sy + innerHeight - sec.offsetTop) / (innerHeight + sec.offsetHeight);
-    el.style.translate = `${Math.round((p - .5) * -500 * parseFloat(el.dataset.drift))}px 0`;
+    el.style.translate = `${Math.round((p - .5) * -500 * parseFloat(el.dataset.drift) + tilt.x * 40)}px ${Math.round(tilt.y * 24)}px`;
   }
 }
-if (!reduce) addEventListener("scroll", parallax, { passive: true });
 parallax();
 
 /* ---------------- the loop: only bots near the screen move */
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!reduce) parallax(dt);
   for (const b of bots) {
     const r = b.stage.getBoundingClientRect();
     if (r.bottom < -200 || r.top > innerHeight + 200) continue;
@@ -121,7 +129,7 @@ function openGame(g) {
   board.hidden = inApp; shot.hidden = !inApp;
   again.textContent = inApp ? "Get the app" : "Play again";
   if (inApp) {
-    document.getElementById("arenaImg").src = g === "fishing" ? "img/screen-fish.png" : "img/screen-catch.png";
+    document.getElementById("arenaImg").src = g === "fishing" ? "img/screen-fish.png?v=2" : "img/screen-catch.png";
     score.textContent = "in the app";
     arenaBot.say(g === "fishing" ? "drop" : "star", 2);
   } else if (g === "ttt") tttStart();
