@@ -18,7 +18,7 @@ document.querySelectorAll(".stage[data-races]").forEach((stage) => {
   races.forEach((race, i) => {
     const n = races.length;
     const frac = mode === "line" ? (i + .5) / n : mode === "watch" ? .5 : .2 + .6 * (i + .5) / n;
-    const u = stage.classList.contains("island-stage") ? 6 : 5;
+    const u = stage.classList.contains("island-stage") ? 6 : stage.classList.contains("desk-stage") ? 4 : 5;
     const b = new Bot(stage, race, { mode, u, x: stage.clientWidth * frac, offset: (i - (n - 1) / 2) * 90 });
     b.frac = frac;
     bots.push(b);
@@ -32,6 +32,25 @@ const CLOUD = ["....xxxx........", "..xxxxxxxx.xxx..", ".xxxxxxxxxxxxxxx", "xxxx
 document.querySelectorAll(".cloud").forEach((cv) => {
   cv.width = 16 * 6; cv.height = 5 * 6;
   drawMap(cv.getContext("2d"), 6, CLOUD, { x: "#ffffff", y: "#eee4f6" }, 0, 0, false);
+});
+
+/* ---------------- 01: the desktop's notes editor (as in the docs), the island floats beside it */
+document.querySelectorAll("canvas.notes").forEach((cv) => {
+  const g = cv.getContext("2d");
+  const draw = () => {
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.fillStyle = "#e3d3ea"; g.fillRect(6, 6, 394, 314);
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, 394, 314);
+    g.fillStyle = "#f5eefa"; g.fillRect(0, 0, 394, 24);
+    ["#ff9ec7", "#ffe08a", "#8fe3c8"].forEach((c, i) => { g.fillStyle = c; g.fillRect(10 + i * 14, 8, 8, 8); });
+    g.fillStyle = "#8a7fa0"; g.font = '13px "Jersey 15", monospace'; g.textAlign = "center"; g.fillText("notes.md · editor", 197, 17);
+    const C = ["#b9a3ff", "#8fe3c8", "#ffc94d", "#cfc6dc", "#9fd3ff", "#ff9ec7"];
+    for (let i = 0; i < 14; i++) {
+      g.fillStyle = "#ece4f4"; g.fillRect(14, 38 + i * 19, 14, 6);
+      g.fillStyle = C[i % 6]; g.fillRect(40 + (i * 7 % 4) * 14, 38 + i * 19, 60 + (i * 37) % 200, 6);
+    }
+  };
+  draw(); document.fonts && document.fonts.ready.then(draw);
 });
 
 /* ---------------- parallax (scroll) */

@@ -94,8 +94,18 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .copy { max-width: 360px; }
 .ghost.right { left: auto; right: -2vw; }
 /* 01 · the desktop (notes editor + island, from the docs) with the phone in front */
-.devices { position: relative; width: 640px; height: 700px; flex: none; }
-.devices .desk { position: absolute; right: 0; top: 40px; width: 600px; box-shadow: 0 0 0 4px #e6dcf0; }
+.devices { position: relative; width: 660px; height: 640px; flex: none; }
+.devices .desk { position: absolute; right: 0; top: 40px; width: 620px; height: 400px; }
+.notes { position: absolute; left: 0; top: 0; width: 400px; height: 320px; }
+.desk-isl { position: absolute; left: 370px; top: 0; width: 250px; }
+.desk-isl img { width: 250px; }
+.desk-isl .stage { position: absolute; left: 0; right: 0; top: 12px; height: 120px; }
+.chips { display: flex; gap: 10px; justify-content: center; margin-bottom: 64px; }
+.chip { background: #fff; padding: 2px 10px; font-size: 16px; box-shadow: 0 0 0 3px var(--c, var(--line)); }
+.chip.xp { --c: #ffc94d; background: linear-gradient(115deg, #fff 0%, #fdf3ff 45%, #eafaf5 70%, #fff 100%); }
+.chip.time { --c: #8fe3c8; }
+.bars { display: flex; gap: 14px; justify-content: center; margin-top: 8px; }
+.bars i { display: block; width: 90px; height: 10px; background: linear-gradient(90deg, var(--c) var(--v), #fff var(--v)); box-shadow: 0 0 0 2px var(--line); }
 .devices .phone { position: absolute; left: -30px; top: 230px; width: 210px; padding: 7px; border-radius: 34px; }
 .devices .phone img { border-radius: 28px; }
 .devices .phone::before { top: 14px; width: 70px; height: 20px; margin-left: -35px; }
@@ -186,7 +196,7 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
   .tagline { right: auto; left: 50%; transform: translateX(-50%); top: auto; bottom: 10vh; text-align: center; font-size: 38px; }
   .phones { width: 340px; height: 560px; }
   .devices { width: 360px; height: 470px; }
-  .devices .desk { width: 340px; top: 0; }
+  .devices .desk { transform: scale(.55); transform-origin: top right; }
   .devices .phone { width: 170px; top: 150px; right: 0; }
   .phones .phone.back { left: 90px; }
   .phone { width: 250px; }
