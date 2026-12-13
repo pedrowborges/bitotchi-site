@@ -53,10 +53,17 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 @keyframes shine { 60%, 100% { transform: translateX(120%); } }
 
 /* ------- top bar */
-.top { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 12px 28px; background: rgba(248, 243, 251, .92); box-shadow: 0 3px 0 var(--shade); }
-.logo { font-size: 34px; color: var(--pink); text-decoration: none; text-shadow: 3px 3px 0 var(--pink-l); }
-.top-right { display: flex; gap: 18px; align-items: center; }
-.soon { color: var(--mute); font-size: 18px; }
+/* floating nav, top middle: logo left, section links in the middle, Download right */
+.top {
+  position: fixed; top: 14px; left: 0; right: 0; margin: 0 auto; width: min(1040px, calc(100% - 28px)); z-index: 50;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 6px 8px 6px 18px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line), 0 9px 0 var(--shade);
+}
+.logo { font-size: 30px; color: var(--pink); text-decoration: none; text-shadow: 3px 3px 0 var(--pink-l); }
+.links { display: flex; gap: 28px; }
+.links a { color: var(--ink); text-decoration: none; font-size: 20px; }
+.links a:hover { color: var(--pink); }
 
 /* ------- phones (light frame like the FigCraft mock-ups) */
 .phone {
@@ -190,7 +197,7 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 
 /* ------- small screens */
 @media (max-width: 900px) {
-  .soon { display: none; }
+  .links { display: none; }
   .feat-row, .flip .feat-row { flex-direction: column; gap: 50px; }
   .flip .feat-row .copy { order: -1; }
   .copy { text-align: center; }
