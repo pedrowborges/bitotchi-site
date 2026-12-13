@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitotchi · You watch it, it watches you!</title>
 <meta name="description" content="Bitotchi is a tiny pixel pet that lives on your desktop and your phone. Care for it, focus with it, plan your day and play together.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -100,14 +100,14 @@
     <p>Four little games, played side by side with your Bitbot. Try two of them right here.</p>
   </div>
   <div class="cards">
-    <button class="card" data-game="ttt"><canvas data-icon="ttt"></canvas><b>Tic-tac-toe</b><small>play here</small></button>
     <button class="card" data-game="memory"><canvas data-icon="memory"></canvas><b>Memory</b><small>play here</small></button>
+    <button class="card" data-game="ttt"><canvas data-icon="ttt"></canvas><b>Tic-tac-toe</b><small>play here</small></button>
     <button class="card" data-game="fishing"><canvas data-icon="fishing"></canvas><b>Fishing</b><small>in the app</small></button>
     <button class="card" data-game="catch"><canvas data-icon="catch"></canvas><b>Catch</b><small>in the app</small></button>
   </div>
   <div class="arena pbox">
     <div class="arena-top">
-      <span class="arena-title" id="arenaTitle">TIC-TAC-TOE</span>
+      <span class="arena-title" id="arenaTitle">MEMORY</span>
       <span class="arena-score" id="arenaScore">You 0 · Pixel 0</span>
     </div>
     <div class="arena-bot"><div class="stage" id="arenaStage" data-mode="watch" data-races="Volt"></div></div>
@@ -159,7 +159,7 @@
   <nav><a href="#">Privacy</a><a href="#">Support</a><a href="#">Terms</a></nav>
 </footer>
 
-<script src="bitbot.js"></script>
-<script src="site.js"></script>
+<script src="bitbot.js?v=2"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>

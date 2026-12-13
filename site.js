@@ -106,7 +106,7 @@ const title = document.getElementById("arenaTitle");
 const score = document.getElementById("arenaScore");
 const shot = document.getElementById("arenaShot");
 const again = document.getElementById("again");
-let game = "ttt";
+let game = "memory";
 const wins = { you: 0, bot: 0 };
 
 document.querySelectorAll(".card").forEach((c) => c.addEventListener("click", () => openGame(c.dataset.game)));
@@ -212,7 +212,7 @@ function memTap(i) {
   }
   if (++pos === seq.length) { arenaBot.hopT = 0; arenaBot.say("star", 1); setTimeout(memNext, 700); }
 }
-openGame("ttt");
+openGame("memory");
 
 /* ---------------- waitlist (draft: nothing is sent anywhere yet) */
 document.getElementById("wait").addEventListener("submit", (e) => {
