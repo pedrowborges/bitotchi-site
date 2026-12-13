@@ -21,7 +21,7 @@ document.querySelectorAll(".stage[data-races]").forEach((stage) => {
     const u = stage.classList.contains("island-stage") ? 6 : 5;
     const hero = stage.classList.contains("island-stage");
     const b = new Bot(stage, race, { mode, u, x: stage.clientWidth * frac, offset: (i - (n - 1) / 2) * 90,
-      rest: hero ? { eyes: "happy", mouth: "smile", bubble: "heart" } : null });   // hero: happy, with a heart
+      rest: hero ? { mouth: "grin", bubble: "heart" } : null });   // hero: happy, with a heart
     b.frac = frac;
     bots.push(b);
     if (stage.classList.contains("island-stage")) heroBot = b;
