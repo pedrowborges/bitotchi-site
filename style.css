@@ -119,8 +119,8 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .chip { background: #fff; padding: 2px 10px; font-size: 16px; box-shadow: 0 0 0 3px var(--c, var(--line)); }
 .chip.xp { --c: #ffc94d; background: linear-gradient(115deg, #fff 0%, #fdf3ff 45%, #eafaf5 70%, #fff 100%); }
 .chip.time { --c: #8fe3c8; }
-.bars { display: flex; gap: 14px; justify-content: center; margin-top: 8px; }
-.bars i { display: block; width: 90px; height: 10px; background: linear-gradient(90deg, var(--c) var(--v), #fff var(--v)); box-shadow: 0 0 0 2px var(--line); }
+.bars { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+.bars i { display: block; width: 70px; height: 10px; background: linear-gradient(90deg, var(--c) var(--v), #fff var(--v)); box-shadow: 0 0 0 2px var(--line); }
 .devices .phone { position: absolute; left: 429px; top: 68px; width: 210px; padding: 7px; border-radius: 34px; z-index: 2; }
 .devices .phone img { border-radius: 28px; }
 .devices .phone::before { top: 14px; width: 70px; height: 20px; margin-left: -35px; }
