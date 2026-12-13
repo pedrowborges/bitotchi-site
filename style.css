@@ -58,7 +58,7 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
   position: fixed; top: 14px; left: 0; right: 0; margin: 0 auto; width: min(1040px, calc(100% - 28px)); z-index: 50;
   display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 6px 8px 6px 18px;
   background: rgba(255, 255, 255, .94);
-  box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line), 0 9px 0 var(--shade);
+  box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line);
 }
 .logo { font-size: 30px; color: var(--pink); text-decoration: none; text-shadow: 3px 3px 0 var(--pink-l); }
 .links { display: flex; gap: 28px; }
