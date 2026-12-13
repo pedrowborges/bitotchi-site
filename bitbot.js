@@ -109,7 +109,6 @@ function drawBot(ctx, u, x, yb, race, o = {}) {
   switch (o.mouth || "smile") {
     case "smile": rect(ctx, u, mx - 1, ey + 3, 1, 1, C.line); rect(ctx, u, mx, ey + 4, 2, 1, C.line); rect(ctx, u, mx + 2, ey + 3, 1, 1, C.line); break;
     case "open": rect(ctx, u, mx, ey + 3, 2, 2, C.line); break;
-    case "grin": rect(ctx, u, mx - 2, ey + 3, 1, 1, C.line); rect(ctx, u, mx - 1, ey + 4, 4, 1, C.line); rect(ctx, u, mx + 3, ey + 3, 1, 1, C.line); break;   // a big smile
     case "o": rect(ctx, u, mx, ey + 4, 1, 1, C.line); break;
     case "frown": rect(ctx, u, mx - 1, ey + 4, 1, 1, C.line); rect(ctx, u, mx, ey + 3, 2, 1, C.line); rect(ctx, u, mx + 2, ey + 4, 1, 1, C.line); break;
   }
