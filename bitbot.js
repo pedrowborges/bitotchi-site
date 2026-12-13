@@ -148,9 +148,9 @@ class Bot {
   poke() {
     this.clicks = this.clicks.filter((c) => this.t - c < 1.4).concat(this.t);
     if (this.clicks.length >= 4) {                  // poked too much: dizzy, "!"
-      this.clicks = []; this.say("excl", 1.4); this.feel("dizzy", "o", 1.4);
+      this.clicks = []; this.say("excl", 1.4); this.feel("dizzy", "o", 1.4); window.SFX && SFX.play("dizzy");
     } else {
-      this.hopT = 0; this.say(this.mode === "line" ? "star" : "heart"); this.feel("happy", "open", .9);
+      this.hopT = 0; this.say(this.mode === "line" ? "star" : "heart"); this.feel("happy", "open", .9); window.SFX && SFX.play("boop");
     }
     if (this.mode === "line") {                     // the races row: each click shows the next look
       this.skin = SKIN_CYCLE[(SKIN_CYCLE.indexOf(this.skin) + 1) % SKIN_CYCLE.length];

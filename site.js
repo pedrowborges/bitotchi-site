@@ -151,10 +151,10 @@ function winner() {
 }
 function tttTap(i) {
   if (tttOver || botTurn || T[i]) return;
-  T[i] = "X"; tttPaint();
+  T[i] = "X"; tttPaint(); window.SFX && SFX.play("x");
   if (tttEnd()) return;
   botTurn = true;
-  setTimeout(() => { T[tttMove()] = "O"; botTurn = false; tttPaint(); tttEnd(); }, 450);
+  setTimeout(() => { T[tttMove()] = "O"; botTurn = false; tttPaint(); window.SFX && SFX.play("o"); tttEnd(); }, 450);
 }
 function tttMove() {
   const free = T.map((v, i) => v ? -1 : i).filter((i) => i >= 0);
@@ -170,11 +170,11 @@ function tttEnd() {
   const l = winner();
   if (l) {
     tttOver = true; tttPaint(l);
-    if (T[l[0]] === "X") { wins.you++; arenaBot.feel("closed", "frown", 1.6); arenaBot.say("heart", 1.6); }
-    else { wins.bot++; arenaBot.hopT = 0; arenaBot.feel("happy", "open", 1.4); arenaBot.say("star", 1.6); }
+    if (T[l[0]] === "X") { window.SFX && SFX.play("win"); wins.you++; arenaBot.feel("closed", "frown", 1.6); arenaBot.say("heart", 1.6); }
+    else { window.SFX && SFX.play("lose"); wins.bot++; arenaBot.hopT = 0; arenaBot.feel("happy", "open", 1.4); arenaBot.say("star", 1.6); }
     tttScore(); return true;
   }
-  if (T.every((v) => v)) { tttOver = true; arenaBot.say("note", 1.4); return true; }
+  if (T.every((v) => v)) { tttOver = true; window.SFX && SFX.play("draw"); arenaBot.say("note", 1.4); return true; }
   return false;
 }
 
@@ -198,28 +198,39 @@ function memLight(i, ms = 380) {
 function memNext() {
   seq.push(Math.floor(Math.random() * 9)); pos = 0; showing = true;
   score.textContent = `Round ${seq.length} · watch…`;
-  seq.forEach((i, k) => setTimeout(() => memLight(i), 700 + k * 560));
+  seq.forEach((i, k) => setTimeout(() => { memLight(i); window.SFX && SFX.play("mem", i); }, 700 + k * 560));
   setTimeout(() => { showing = false; score.textContent = `Round ${seq.length} · your turn`; }, 700 + seq.length * 560);
 }
 function memTap(i) {
   if (showing || memOver || game !== "memory") return;
   memLight(i, 200);
+  if (i === seq[pos]) window.SFX && SFX.play("mem", i);
   if (i !== seq[pos]) {
-    memOver = true; memBest = Math.max(memBest, seq.length - 1);
+    window.SFX && SFX.play("miss"); memOver = true; memBest = Math.max(memBest, seq.length - 1);
     score.textContent = `Round ${seq.length} · best ${memBest}`;
     arenaBot.feel("closed", "frown", 1.6); arenaBot.say("ask", 1.6);
     return;
   }
-  if (++pos === seq.length) { arenaBot.hopT = 0; arenaBot.say("star", 1); setTimeout(memNext, 700); }
+  if (++pos === seq.length) { setTimeout(() => window.SFX && SFX.play("round"), 180); arenaBot.hopT = 0; arenaBot.say("star", 1); setTimeout(memNext, 700); }
 }
 openGame("memory");
 
 /* ---------------- waitlist (draft: nothing is sent anywhere yet) */
 document.getElementById("wait").addEventListener("submit", (e) => {
   e.preventDefault();
-  document.getElementById("waitOk").hidden = false;
+  document.getElementById("waitOk").hidden = false; window.SFX && SFX.play("chirp");
   e.target.reset();
 });
+
+/* ---------------- sounds: buttons and cards click, nav links blip, and the ♪ toggle */
+document.querySelectorAll(".pbtn, .card").forEach((b) => b.addEventListener("click", (e) => {
+  if (!b.closest("form")) window.SFX && SFX.play("click");     // the waitlist's Join chirps instead
+}));
+document.querySelectorAll(".links a").forEach((a) => a.addEventListener("mouseenter", () => window.SFX && SFX.play("blip")));
+const snd = document.getElementById("sound");
+const sndPaint = () => { snd.classList.toggle("off", !SFX.on); snd.setAttribute("aria-pressed", SFX.on); snd.title = SFX.on ? "Sound on" : "Sound off"; };
+snd.addEventListener("click", () => { SFX.toggle(); sndPaint(); SFX.play("click"); });
+sndPaint();
 
 /* first screen: start the drop-in once images and fonts are in */
 addEventListener("load", () => requestAnimationFrame(() => document.body.classList.add("ready")));
