@@ -81,11 +81,11 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: #4a3f5c; border-radius: 14px; z-index: 2; }
 
 /* ------- hero */
-.hero { position: relative; height: 112vh; min-height: 760px; display: grid; place-items: center; overflow: hidden; }
+.hero { position: relative; height: 112vh; min-height: 920px;   /* room for the intro under the floating nav */ display: grid; place-items: center; overflow: hidden; }
 .sky { position: absolute; inset: 0; }
 .cloud { position: absolute; width: 180px; opacity: .9; }
 .cloud.small { width: 110px; }
-.intro { position: absolute; top: 15vh; margin: 0; text-align: center; color: var(--mute); font-size: 22px; }
+.intro { position: absolute; top: calc(50% - 370px);   /* always just above the phone */ margin: 0; text-align: center; color: var(--mute); font-size: 22px; }
 .big { position: absolute; top: calc(50% - 48px); left: 50%; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
 .big span { display: block; font-size: clamp(120px, 23vw, 400px); line-height: .8; color: var(--pink); text-shadow: .035em .035em 0 var(--pink-l); letter-spacing: .02em; }
 .hero-phone { position: absolute; top: 50%; left: 50%; margin: -300px 0 0 -150px; z-index: 2; }
