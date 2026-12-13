@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -149,6 +149,13 @@
     <a class="pbtn store" href="#download" aria-disabled="true"><b>Google Play</b><small>· soon</small></a>
     <a class="pbtn pink store" href="#download" aria-disabled="true"><b>itch.io</b><small>· soon</small></a>
   </div>
+  <!-- the video (coming): put a <video src="…" controls playsinline poster="…"></video> inside .video-frame -->
+  <div class="video pbox" id="video">
+    <div class="video-frame">
+      <div class="video-soon"><span class="play" aria-hidden="true"></span>Video coming soon</div>
+    </div>
+  </div>
+  <!-- waitlist: hidden for now (put it back when it sends somewhere)
   <form class="wait pbox" id="wait">
     <label for="email">Join the waitlist</label>
     <div class="wait-row">
@@ -157,6 +164,7 @@
     </div>
     <p class="wait-ok" id="waitOk" hidden>You're on the list! Your Bitbot is waiting.</p>
   </form>
+  -->
   <div class="stage ground" data-mode="follow" data-races="Sprout,baby:Sprout,Ember,baby:Ember,Drip,baby:Drip,Volt,baby:Volt"></div>
 </section>
 
@@ -167,6 +175,6 @@
 
 <script src="sfx.js?v=1"></script>
 <script src="bitbot.js?v=5"></script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 </body>
 </html>

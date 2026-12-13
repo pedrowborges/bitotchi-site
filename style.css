@@ -106,6 +106,7 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
   font-size: clamp(160px, 26vw, 420px); line-height: 1; color: rgba(205, 191, 224, .28); letter-spacing: .04em;
 }
 .copy { max-width: 360px; }
+.feat .ghost { font-size: clamp(240px, 40vw, 680px); }   /* the big words behind Care, Focus, Plan, Play, Yours */
 .ghost.right { left: auto; right: -2vw; }
 .ghost.center { left: 0; right: 0; text-align: center; }
 /* 01 · the desktop (notes editor + island, from the docs) with the phone in front */
@@ -184,6 +185,15 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 /* as FigCraft: no dashed ground here, the Bitbots walk on the footer's top line */
 .download .stage.ground { bottom: 0; }
 .download .ground::after { display: none; }
+/* the video (16:9), under the store buttons */
+.video { position: relative; z-index: 2; width: min(860px, 100%); margin: 0 auto; padding: 12px; }
+.video-frame { aspect-ratio: 16 / 9; background: linear-gradient(160deg, #eef2fb, #fbeef4); display: grid; place-items: center; overflow: hidden; }
+.video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-soon { display: grid; justify-items: center; gap: 14px; color: var(--mute); font-size: 22px; }
+.video-soon .play { width: 72px; height: 72px; background: var(--pink-l);
+  box-shadow: 0 -3px 0 var(--pink), 0 3px 0 var(--pink), -3px 0 0 var(--pink), 3px 0 0 var(--pink), 0 9px 0 var(--pink-s);
+  clip-path: none; position: relative; }
+.video-soon .play::after { content: ""; position: absolute; left: 28px; top: 20px; border-left: 22px solid var(--pink); border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
 .download h2 { position: relative; z-index: 2; color: var(--pink); text-shadow: .04em .04em 0 var(--pink-l); margin-bottom: 44px; }
 .stores { position: relative; z-index: 2; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 54px; }
 .store { min-width: 210px; min-height: 66px; flex-direction: row; gap: 8px; }   /* as FigCraft: one line, "App Store · soon" */

@@ -225,7 +225,7 @@ function memTap(i) {
 openGame("memory");
 
 /* ---------------- waitlist (draft: nothing is sent anywhere yet) */
-document.getElementById("wait").addEventListener("submit", (e) => {
+document.getElementById("wait")?.addEventListener("submit", (e) => {
   e.preventDefault();
   document.getElementById("waitOk").hidden = false; window.SFX && SFX.play("chirp");
   e.target.reset();
