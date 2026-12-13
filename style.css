@@ -202,22 +202,36 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
   .phone { width: 250px; }
   .hero-phone { margin: -270px 0 0 -125px; }
 }
-/* first screen: each element fades in when the site opens, one after another (opacity only: parallax keeps translate) */
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* first screen: when the page has loaded, each element drops in from above and fades in, one after another
+   (transform only: parallax uses the separate translate property) */
 header.top, .hero .sky, .hero .intro, .hero .big, .hero .hero-phone, .hero .hero-island, .hero .tagline, .hero .scroll-hint {
-  animation: fadeIn .9s ease-out both;
+  opacity: 0; transform: translateY(-70px);
+  transition: opacity .8s ease-out, transform 1s cubic-bezier(.2, 1.4, .4, 1);
 }
-.hero .sky { animation-delay: 0s; }
-.hero .big { animation-delay: .15s; }
-.hero .hero-island { animation-delay: .4s; }
-.hero .hero-phone { animation-delay: .6s; }
-.hero .intro { animation-delay: .8s; }
-.hero .tagline { animation-delay: 1s; }
-header.top { animation-delay: 1.15s; }
-.hero .scroll-hint { animation-delay: 1.3s; }
+.hero .sky { transform: none; }
+.hero .big { transform: translate(-50%, -50%) translateY(-70px); }
+.hero .scroll-hint { transform: translateX(-50%) translateY(-70px); }
+body.ready header.top, body.ready .hero > * { opacity: 1; transform: none; }
+body.ready .hero .big { transform: translate(-50%, -50%); }
+body.ready .hero .scroll-hint { transform: translateX(-50%); }
+@media (max-width: 900px) {
+  .hero .tagline { transform: translateX(-50%) translateY(-70px); }
+  body.ready .hero .tagline { transform: translateX(-50%); }
+}
+body.ready .hero .sky { transition-delay: 0s; }
+body.ready .hero .big { transition-delay: .2s; }
+body.ready .hero .hero-island { transition-delay: .55s; }
+body.ready .hero .hero-phone { transition-delay: .85s; }
+body.ready .hero .intro { transition-delay: 1.15s; }
+body.ready .hero .tagline { transition-delay: 1.4s; }
+body.ready header.top { transition-delay: 1.65s; }
+body.ready .hero .scroll-hint { transition-delay: 1.9s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .pbtn.foil, .pbtn.foil::after, .scroll-hint::after { animation: none; }
-  header.top, .hero > * { animation: none; }
+  header.top, .hero > * { opacity: 1 !important; transition: none !important; }
+  .hero .intro, .hero .hero-phone, .hero .hero-island, header.top { transform: none !important; }
+  .hero .big { transform: translate(-50%, -50%) !important; }
+  .hero .scroll-hint { transform: translateX(-50%) !important; }
 }

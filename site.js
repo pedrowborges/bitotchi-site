@@ -220,3 +220,6 @@ document.getElementById("wait").addEventListener("submit", (e) => {
   document.getElementById("waitOk").hidden = false;
   e.target.reset();
 });
+
+/* first screen: start the drop-in once images and fonts are in */
+addEventListener("load", () => requestAnimationFrame(() => document.body.classList.add("ready")));
