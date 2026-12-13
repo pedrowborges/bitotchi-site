@@ -65,10 +65,12 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .links a { color: var(--ink); text-decoration: none; font-size: 20px; }
 .links a:hover { color: var(--pink); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
-.sound { width: 36px; height: 36px; border: 0; background: none; cursor: pointer; font: 26px/1 "Jersey 15", monospace; color: var(--ink); position: relative; }
+.sound { width: 36px; height: 36px; border: 0; padding: 6px; background: none; cursor: pointer; color: var(--ink); display: grid; place-items: center; }
+.sound svg { width: 24px; height: 24px; fill: currentColor; shape-rendering: crispEdges; }
 .sound:hover { color: var(--pink); }
-.sound.off { color: var(--mute); opacity: .55; }
-.sound.off::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 3px; background: currentColor; transform: rotate(-45deg); }
+.sound .i-off, .sound.off .i-on { display: none; }
+.sound.off .i-off { display: block; }
+.sound.off { color: var(--mute); }
 
 /* ------- phones (light frame like the FigCraft mock-ups) */
 .phone {
