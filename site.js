@@ -19,7 +19,8 @@ document.querySelectorAll(".stage[data-races]").forEach((stage) => {
     const n = races.length;
     const frac = mode === "line" ? (i + .5) / n : mode === "watch" ? .5 : .2 + .6 * (i + .5) / n;
     const u = stage.classList.contains("island-stage") ? 6 : stage.classList.contains("desk-stage") ? 4 : 5;
-    const b = new Bot(stage, race, { mode, u, x: stage.clientWidth * frac, offset: (i - (n - 1) / 2) * 90 });
+    const baby = race.startsWith("baby:");                 // "baby:Sprout" = that race's baby
+    const b = new Bot(stage, baby ? race.slice(5) : race, { mode, u, baby, x: stage.clientWidth * frac, offset: (i - (n - 1) / 2) * 90 });
     b.frac = frac;
     bots.push(b);
     if (stage.classList.contains("island-stage")) heroBot = b;

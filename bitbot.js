@@ -62,6 +62,25 @@ function botMap(race) {   // rows with the shine (l) and the 1-px edge shade (s)
   for (const [c, r] of S.shine) g[r][c] = "l";
   return (_maps[race] = g.map((r) => r.join("")));
 }
+/* Baby (the first day after hatching, as in pixel.gd): 10 wide, small and round, big sparkly eyes, a hint of the race on top */
+const BABY_R = "obbbbbbbbo";
+const BABY = {
+  Sprout: ["....oa....", "....oo....", "..oooooo..", ".obbbbbbo.", BABY_R, BABY_R, BABY_R, BABY_R, ".obbbbbbo.", "..oooooo..", "...o..o..."],
+  Ember: [".....o....", "....oao...", "..oooooo..", ".obbbbbbo.", BABY_R, BABY_R, BABY_R, BABY_R, ".obbbbbbo.", "..oooooo..", "...o..o..."],
+  Drip: ["....oo....", "...obbo...", "..obbbbo..", ".obbbbbbo.", BABY_R, BABY_R, BABY_R, BABY_R, ".obbbbbbo.", "..oooooo..", "...o..o..."],
+  Volt: ["...oooo...", "...oaao...", "..oooooo..", ".obbbbbbo.", BABY_R, BABY_R, BABY_R, BABY_R, ".oaaaaaao.", "..oooooo..", "...o..o..."],
+};
+const _babies = {};
+function babyMap(race) {
+  if (_babies[race]) return _babies[race];
+  const g = BABY[race].map((r) => r.split(""));
+  const solid = (c, r) => r >= 0 && r < g.length - 1 && c >= 0 && c < 10 && "bas".includes(g[r][c]);
+  for (let r = 0; r < g.length - 1; r++)
+    for (let c = 0; c < 10; c++)
+      if (g[r][c] === "b" && (!solid(c + 1, r) || !solid(c, r + 1))) g[r][c] = "s";
+  g[4][2] = "l"; g[3][3] = "l";                       // shine
+  return (_babies[race] = g.map((r) => r.join("")));
+}
 function rect(ctx, u, x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(x * u, y * u, w * u, h * u); }
 function drawMap(ctx, u, map, pal, x, y, flip) {
   map.forEach((row, r) => {
@@ -81,18 +100,19 @@ function drawBot(ctx, u, x, yb, race, o = {}) {
   const t = o.t || 0;
   let C = { ...RACES[race] };
   if (o.skin && SKINS[o.skin]) C = { ...C, ...SKINS[o.skin](C) };
-  const rows = botMap(race).slice();
-  if (race === "Ember" && Math.sin(t * 12) > 0) rows[0] = "....o.......";            // flickering flame
-  if (o.walk && Math.sin(t * 14) > 0) rows[rows.length - 1] = "....o..o....";     // stepping feet
+  const baby = !!o.baby;
+  const rows = (baby ? babyMap(race) : botMap(race)).slice();
+  if (race === "Ember" && Math.sin(t * 12) > 0) rows[0] = baby ? "....o....." : "....o.......";            // flickering flame
+  if (o.walk && Math.sin(t * 14) > 0) rows[rows.length - 1] = baby ? "..o....o.." : "....o..o....";     // stepping feet
   if (o.nolegs) rows.pop();
   const shade = mix(C.body, C.line, .16);
   const pal = { o: C.line, b: C.body, l: C.light, a: C.acc, s: shade };
-  const x0 = x - 6, y0 = yb - rows.length - (o.hop || 0);
+  const x0 = x - (baby ? 5 : 6), y0 = yb - rows.length - (o.hop || 0);
   drawMap(ctx, u, rows, pal, x0, y0, o.flip);
   const look = (o.look && o.look.x) || 0;
   const closed = o.eyes === "closed" || (o.blink !== false && (t % 3.3) < .13 && o.eyes !== "happy");
-  const ey = y0 + SHAPES[race].face;
-  for (const c of [3, 7]) {
+  const ey = y0 + (baby ? 4 : SHAPES[race].face);
+  for (const c of baby ? [2, 6] : [3, 7]) {
     const e = x0 + c + look;
     if (closed) rect(ctx, u, e, ey + 1, 2, 1, C.line);
     else if (o.eyes === "dizzy") {
@@ -101,10 +121,23 @@ function drawBot(ctx, u, x, yb, race, o = {}) {
       rect(ctx, u, e + [0, 1, 1, 0][k], ey + [0, 0, 1, 1][k], 1, 1, "#fff");
     } else if (o.eyes === "happy") {
       rect(ctx, u, e, ey, 2, 1, C.line); rect(ctx, u, e - 1, ey + 1, 1, 1, C.line); rect(ctx, u, e + 2, ey + 1, 1, 1, C.line);
-    } else { rect(ctx, u, e, ey, 2, 2, C.line); rect(ctx, u, e, ey, 1, 1, "#fff"); }
+    } else {
+      rect(ctx, u, e, ey, 2, 2, C.line); rect(ctx, u, e, ey, 1, 1, "#fff");
+      if (baby) rect(ctx, u, e + 1, ey + 1, 1, 1, "#fff");          // baby eyes: a second sparkle
+    }
   }
-  rect(ctx, u, x0 + 2 + Math.max(0, look), ey + 2, 1, 1, CHEEK);
-  rect(ctx, u, x0 + 9 + Math.min(0, look), ey + 2, 1, 1, CHEEK);
+  rect(ctx, u, x0 + (baby ? 1 : 2) + Math.max(0, look), ey + 2, 1, 1, CHEEK);
+  rect(ctx, u, x0 + (baby ? 8 : 9) + Math.min(0, look), ey + 2, 1, 1, CHEEK);
+  if (baby) {                                                        // a tiny mouth
+    const bm = x0 + 4 + look;
+    switch (o.mouth || "smile") {
+      case "open": rect(ctx, u, bm, ey + 3, 2, 2, C.line); break;
+      case "o": rect(ctx, u, bm, ey + 3, 1, 1, C.line); break;
+      case "frown": rect(ctx, u, bm, ey + 3, 2, 1, C.line); rect(ctx, u, bm - 1, ey + 4, 1, 1, C.line); rect(ctx, u, bm + 2, ey + 4, 1, 1, C.line); break;
+      default: rect(ctx, u, bm, ey + 3, 2, 1, C.line);
+    }
+    return y0;
+  }
   const mx = x0 + 5 + look;
   switch (o.mouth || "smile") {
     case "smile": rect(ctx, u, mx - 1, ey + 3, 1, 1, C.line); rect(ctx, u, mx, ey + 4, 2, 1, C.line); rect(ctx, u, mx + 2, ey + 3, 1, 1, C.line); break;
@@ -130,7 +163,7 @@ const SKIN_CYCLE = ["Classic", "Cotton", "Lilac", "Gold", "Bloom", "Tide", "Spar
 class Bot {
   constructor(stage, race, opts = {}) {
     this.stage = stage; this.race = race; this.u = opts.u || 5; this.mode = opts.mode || "follow";
-    this.offset = opts.offset || 0; this.skin = "Classic";
+    this.offset = opts.offset || 0; this.skin = "Classic"; this.baby = !!opts.baby;
     this.rest = opts.rest || null;                  // how it looks when nothing else is going on: {eyes, mouth, bubble}
     this.el = document.createElement("div"); this.el.className = "bot";
     this.cv = document.createElement("canvas");
@@ -191,7 +224,7 @@ class Bot {
     c.clearRect(0, 0, this.cv.width, this.cv.height);
     const hop = this.hopT >= 0 ? Math.round(Math.sin(Math.PI * this.hopT / .45) * 3) : 0;
     const top = drawBot(c, u, 8, H, this.race, {
-      t: this.t, walk: this.walk, flip: this.flip, look: { x: this.look }, hop, skin: this.skin,
+      t: this.t, walk: this.walk, flip: this.flip, look: { x: this.look }, hop, skin: this.skin, baby: this.baby,
       eyes: this.mood ? this.mood.eyes : this.rest && this.rest.eyes,
       mouth: this.mood ? this.mood.mouth : this.rest && this.rest.mouth || (this.walk ? "o" : "smile"),
     });
