@@ -177,7 +177,7 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 
 /* ------- races */
 .races { margin-top: 34px; padding: 10px 14px 12px; text-align: center; }
-.races-stage { height: 165px; }   /* room for the sign over a hopping Bitbot */
+.races-stage { height: 120px; }   /* just room for the sign over a Bitbot (the bot canvas may overflow upward, not clipped) */
 .races small { color: var(--mute); font-size: 16px; }
 
 /* ------- download */
