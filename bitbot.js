@@ -194,7 +194,7 @@ class Bot {
     const r = this.stage.getBoundingClientRect();
     const sx = r.left + this.x;                     // the bot's x on screen
     if (this.mode === "follow") {
-      const near = mouse.y > r.top - 500 && mouse.y < r.bottom + 120 && mouse.active;
+      const near = false;                            // they just walk around (no chasing the cursor); still clickable
       let target;
       if (near) target = mouse.x - r.left + this.offset;
       else {                                         // nobody around: it wanders a little
