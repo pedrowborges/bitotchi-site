@@ -4,9 +4,9 @@
 @font-face { font-family: "DotGothic16"; src: url(img/DotGothic16-Regular.ttf); font-display: swap; }
 /* Asian languages: Jersey has no such letters; Japanese stays pixel (DotGothic16, as in the game), Chinese and Korean use the system font */
 :root { --cjk: monospace; }
-html:lang(ja) { --cjk: "DotGothic16", "Hiragino Sans", "Yu Gothic", sans-serif; }
-html:lang(zh-Hans) { --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
-html:lang(ko) { --cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+[lang|="ja"] { --cjk: "DotGothic16", "Hiragino Sans", "Yu Gothic", sans-serif; }
+[lang|="zh"] { --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+[lang|="ko"] { --cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
 
 :root {
   --ink: #4a3f5c; --mute: #8a7fa0; --pink: #e2709f; --pink-l: #ffd6e7; --pink-s: #f5a3c7;
@@ -43,7 +43,7 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", var(--cjk)
 .pbtn:hover { transform: translateY(-2px); }
 .pbtn:active { transform: translateY(var(--p)); box-shadow: 0 calc(-1 * var(--p)) 0 var(--l), 0 var(--p) 0 var(--l), calc(-1 * var(--p)) 0 0 var(--l), var(--p) 0 0 var(--l); }
 .pbtn.pink { --f: var(--pink-l); --l: var(--pink); --s: var(--pink-s); }
-.pbtn.small { min-height: 36px; font-size: 20px; padding: 4px 16px; }
+.pbtn.small { min-height: 36px; font-size: 20px; padding: 4px 16px; white-space: nowrap; }
 /* foil: today's holo gradient + a shine that sweeps the whole button */
 .pbtn.foil {
   --l: #c48bd8; --s: #e2c4ee; overflow: hidden;
@@ -71,6 +71,17 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", var(--cjk)
 .links a { color: var(--ink); text-decoration: none; font-size: 20px; }
 .links a:hover { color: var(--pink); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
+/* Asian letters are much bigger than Jersey's at the same size: the big tagline and small buttons scale down */
+:is([lang|="ja"], [lang|="zh"], [lang|="ko"]) .tagline { font-size: 30px; line-height: 36px; white-space: nowrap; }
+:is([lang|="ja"], [lang|="zh"], [lang|="ko"]) .pbtn.small { font-size: 16px; padding: 4px 10px; }
+/* language: a small pixel button (EN, PT…) and its list */
+.lang { position: relative; }
+.lang-btn { height: 36px; min-width: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer; font: 22px/1 "Jersey 15", var(--cjk); color: var(--ink); }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { color: var(--pink); }
+.lang-list { position: absolute; right: 0; top: 46px; margin: 0; padding: 6px 0; list-style: none; min-width: 150px; z-index: 60; }
+.lang-list li { padding: 7px 16px; font: 22px/1 "Jersey 15", var(--cjk); cursor: pointer; white-space: nowrap; }
+.lang-list li:hover { background: var(--pink-l); color: var(--pink); }
+.lang-list li[aria-selected="true"] { color: var(--pink); }
 .sound { width: 36px; height: 36px; border: 0; padding: 6px; background: none; cursor: pointer; color: var(--ink); display: grid; place-items: center; }
 .sound svg { width: 24px; height: 24px; fill: currentColor; shape-rendering: crispEdges; }
 .sound:hover { color: var(--pink); }

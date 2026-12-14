@@ -223,6 +223,15 @@ function memTap(i) {
   if (++pos === seq.length) { setTimeout(() => window.SFX && SFX.play("round"), 180); arenaBot.hopT = 0; arenaBot.say("star", 1); setTimeout(memNext, 700); }
 }
 openGame("memory");
+addEventListener("langchange", () => {
+  const inApp = game === "fishing" || game === "catch";
+  title.textContent = TX("t." + game);
+  again.textContent = inApp ? TX("getapp") : TX("again");
+  if (inApp) score.textContent = TX("g.app");
+  else if (game === "ttt") tttScore();
+  else score.textContent = TX(memOver ? "mem.best" : showing ? "mem.watch" : "mem.turn", seq.length, memBest);
+  sndPaint();
+});
 
 /* ---------------- waitlist (draft: nothing is sent anywhere yet) */
 document.getElementById("wait")?.addEventListener("submit", (e) => {

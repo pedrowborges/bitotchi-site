@@ -85,20 +85,41 @@
   const pick = () => {
     const q = new URLSearchParams(location.search).get("lang");
     if (q && LANGS.includes(q)) return q;
+    try { const m = localStorage.getItem("bitotchi-lang"); if (LANGS.includes(m)) return m; } catch (e) {}   // picked before
     for (const l of navigator.languages || [navigator.language || "en"]) {
       const c = String(l).toLowerCase().split("-")[0];
       if (LANGS.includes(c)) return c;
     }
     return "en";
   };
-  const lang = pick(), col = LANGS.indexOf(lang);
+  let lang = pick(), col = LANGS.indexOf(lang);
   window.LANG = lang;
   window.TX = (k, ...a) => (S[k] ? S[k][col] || S[k][0] : k).replace(/\{(\d)\}/g, (_, i) => a[i]);
-  document.documentElement.lang = { zh: "zh-Hans", pt: "pt-BR" }[lang] || lang;
   const apply = () => {
+    document.documentElement.lang = { zh: "zh-Hans", pt: "pt-BR" }[lang] || lang;
+    const b = document.getElementById("langBtn"); if (b) b.textContent = lang.toUpperCase();
+    document.querySelectorAll("#langList [data-lang]").forEach((li) => li.setAttribute("aria-selected", li.dataset.lang === lang));
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = TX(el.dataset.i18n); });
     document.title = TX("title");
     const d = document.querySelector('meta[name="description"]'); if (d) d.content = TX("desc");
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
+  // the top bar's language button: pick one, the page switches at once and remembers it
+  window.setLang = (l) => {
+    if (!LANGS.includes(l)) return;
+    lang = l; col = LANGS.indexOf(l); window.LANG = l;
+    try { localStorage.setItem("bitotchi-lang", l); } catch (e) {}
+    apply();
+    dispatchEvent(new Event("langchange"));
+  };
+  const menu = () => {
+    const b = document.getElementById("langBtn"), list = document.getElementById("langList");
+    if (!b || !list) return;
+    const show = (on) => { list.hidden = !on; b.setAttribute("aria-expanded", on); };
+    b.addEventListener("click", (e) => { e.stopPropagation(); show(list.hidden); });
+    list.addEventListener("click", (e) => { const li = e.target.closest("[data-lang]"); if (li) { setLang(li.dataset.lang); show(false); } });
+    addEventListener("click", () => show(false));
+    addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
+  };
+  const start = () => { apply(); menu(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
