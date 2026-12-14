@@ -176,8 +176,8 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 #again { width: 100%; }
 
 /* ------- races */
-.races { margin-top: 34px; padding: 4px 14px 12px; text-align: center; overflow: hidden; }   /* masks the sign at the box edge */
-.races-stage { height: 95px; }
+.races { margin-top: 34px; padding: 6px 14px 12px; text-align: center; }
+.races-stage { height: 120px; }   /* exactly the room the sign needs, so it stays inside the box */
 .races small { color: var(--mute); font-size: 16px; }
 
 /* ------- download */
