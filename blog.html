@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitotchi · News</title>
+<meta name="description" content="News and updates about Bitotchi, the tiny pixel pet for your desktop and your phone.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=29">
+<style>
+.blog { width: min(760px, calc(100% - 40px)); margin: 120px auto 70px; }
+.blog > h1 { font: 64px/1 "Jersey 10", monospace; color: var(--pink); margin: 0 0 6px; }
+.blog > .sub { color: var(--mute); margin: 0 0 34px; }
+.post { padding: 28px 34px; margin-bottom: 34px; }
+.post .date { color: var(--mute); font-size: 18px; }
+.post h2 { font-size: 36px; margin: 4px 0 12px; }
+.post p, .post li { font-size: 20px; line-height: 1.4; margin: 0 0 10px; }
+.post ul { padding-left: 22px; margin: 0 0 10px; }
+.post a { color: var(--pink); }
+.post img { width: 100%; height: auto; margin: 6px 0 12px; image-rendering: auto; }
+@media (max-width: 600px) { .blog { margin-top: 100px; } .blog > h1 { font-size: 48px; } .post { padding: 22px 20px; } .post h2 { font-size: 30px; } }
+body { min-height: 100vh; display: flex; flex-direction: column; }   /* footer at the bottom on short pages */
+body > main { flex: 1 0 auto; }
+</style>
+</head>
+<body class="ready">
+<header class="top">
+  <a class="logo" href="./">BITOTCHI</a>
+  <div class="nav-right"><a class="pbtn pink small" href="./#download">Download</a></div>
+</header>
+
+<main class="blog">
+  <h1>News</h1>
+  <p class="sub">What's new with Bitotchi.</p>
+
+  <!-- NEW POST: copy one <article> block, paste it here at the top, change the date, title and text.
+       An image: put the file in img/ and add <img src="img/your-file.png" alt="what it shows"> inside the article. -->
+
+  <article class="post pbox" id="hello">
+    <div class="date">December 14, 2026</div>
+    <h2>Hello from Bitotchi!</h2>
+    <p>Bitotchi has a home: bitotchi.com. It's a tiny pixel pet that lives on your desktop and your phone. Care for it, focus with it, plan your day and play together.</p>
+    <p>The game and this website now speak six languages: English, Portuguese, Spanish, Japanese, Chinese and Korean.</p>
+    <p>More news soon. Your Bitbot is waiting!</p>
+  </article>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Bitotchi</span>
+  <nav><a href="blog.html">News</a><a href="privacy.html">Privacy</a><a href="#">Support</a><a href="#">Terms</a></nav>
+</footer>
+</body>
+</html>

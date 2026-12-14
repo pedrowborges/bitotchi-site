@@ -76,6 +76,7 @@
     "get.ghost": ["GET YOURS", "GARANTA O SEU", "CONSIGUE EL TUYO", "手に入れよう", "领取你的", "지금 받기"],
     "get.h": ["Get yours", "Garanta o seu", "Consigue el tuyo", "手に入れよう", "领取你的", "지금 받기"],
     video: ["Video coming soon", "Vídeo em breve", "Vídeo próximamente", "動画は近日公開", "视频即将推出", "영상 곧 공개"],
+    news: ["News", "Novidades", "Novedades", "ニュース", "新闻", "소식"],
     privacy: ["Privacy", "Privacidade", "Privacidad", "プライバシー", "隐私", "개인정보"],
     support: ["Support", "Suporte", "Soporte", "サポート", "支持", "지원"],
     terms: ["Terms", "Termos", "Términos", "利用規約", "条款", "약관"],
