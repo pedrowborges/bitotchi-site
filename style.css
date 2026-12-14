@@ -197,6 +197,7 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 .download h2 { position: relative; z-index: 2; color: var(--pink); text-shadow: .04em .04em 0 var(--pink-l); margin-bottom: 44px; }
 .stores { position: relative; z-index: 2; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 54px; }
 .store { min-width: 210px; min-height: 66px; flex-direction: row; gap: 8px; }   /* as FigCraft: one line, "App Store · soon" */
+.store .ico { width: 24px; height: 24px; fill: var(--ink); flex: none; }   /* App Store / Google Play / itch.io logos */
 .store b, .store small { font: 22px/1 "Jersey 15", monospace; font-weight: 400; color: var(--ink); }
 .wait { position: relative; z-index: 2; width: min(520px, 92vw); margin: 0 auto; padding: 20px 24px 24px; text-align: left; }
 .wait label { display: block; font: 30px/1 "Jersey 10", monospace; margin-bottom: 14px; }
