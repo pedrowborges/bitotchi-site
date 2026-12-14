@@ -129,7 +129,7 @@ function openGame(g) {
   board.hidden = inApp; shot.hidden = !inApp;
   again.textContent = inApp ? "Get the app" : "Play again";
   if (inApp) {
-    document.getElementById("arenaImg").src = g === "fishing" ? "img/screen-fish.png?v=2" : "img/screen-catch.png";
+    document.getElementById("arenaImg").src = g === "fishing" ? "img/screen-fish.png?v=meadow" : "img/screen-catch.png?v=meadow";
     score.textContent = "in the app";
     arenaBot.say(g === "fishing" ? "drop" : "star", 2);
   } else if (g === "ttt") tttStart();
