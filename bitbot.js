@@ -123,7 +123,6 @@ function drawBot(ctx, u, x, yb, race, o = {}) {
       rect(ctx, u, e, ey, 2, 1, C.line); rect(ctx, u, e - 1, ey + 1, 1, 1, C.line); rect(ctx, u, e + 2, ey + 1, 1, 1, C.line);
     } else {
       rect(ctx, u, e, ey, 2, 2, C.line); rect(ctx, u, e, ey, 1, 1, "#fff");
-      if (baby) rect(ctx, u, e + 1, ey + 1, 1, 1, "#fff");          // baby eyes: a second sparkle
     }
   }
   rect(ctx, u, x0 + (baby ? 1 : 2) + Math.max(0, look), ey + 2, 1, 1, CHEEK);
