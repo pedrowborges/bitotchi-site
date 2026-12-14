@@ -109,7 +109,6 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", monospace;
 .feat .ghost, .download .ghost { font-size: clamp(240px, 40vw, 680px); }   /* the big words behind Care, Focus, Plan, Play, Yours */
 .ghost.right { left: auto; right: -2vw; }
 .ghost.center { left: 0; right: 0; text-align: center; }
-.download .ghost { top: 250px; }   /* behind the title and buttons, above the video */
 /* 01 · the desktop (notes editor + island, from the docs) with the phone in front */
 /* as FigCraft 08 Website: editor 538 wide, phone (210) over its right edge, the island in front of the editor's bottom */
 .devices { position: relative; width: 640px; height: 546px; flex: none; }
