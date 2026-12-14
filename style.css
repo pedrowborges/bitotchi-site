@@ -238,7 +238,7 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
   .flip .feat-row .copy { order: -1; }
   .copy { text-align: center; }
   .hero-island { left: 50%; margin-left: -230px; top: calc(50% + 120px); width: 300px; }
-  .tagline { right: auto; left: 50%; transform: translateX(-50%); top: auto; bottom: 10vh; text-align: center; font-size: 38px; }
+  .tagline { right: auto; left: 50%; transform: translateX(-50%); top: auto; bottom: 10vh; text-align: center; font-size: 38px; white-space: nowrap; }
   .scroll-hint { bottom: 8px; }   /* under the tagline, not on it */
   .phones { width: 340px; height: 560px; }
   .devices { zoom: .55; }
