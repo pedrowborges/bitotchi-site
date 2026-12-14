@@ -174,6 +174,7 @@ class Bot {
     this.hopT = -1; this.bubble = null; this.mood = null; this.t = Math.random() * 3;
     this.clicks = []; this.wander = this.x; this.waitT = 0;
     this.el.addEventListener("click", (e) => { e.stopPropagation(); this.poke(); });
+    this.el.addEventListener("mousedown", (e) => { if (e.detail > 1) e.preventDefault(); });   // fast clicks: no text selection
   }
   say(icon, sec = 1.4) { this.bubble = { icon, until: this.t + sec }; }
   feel(eyes, mouth, sec) { this.mood = { eyes, mouth, until: this.t + sec }; }
