@@ -124,13 +124,13 @@ again.addEventListener("click", () => (game === "fishing" || game === "catch") ?
 function openGame(g) {
   game = g;
   document.querySelectorAll(".card").forEach((c) => c.classList.toggle("on", c.dataset.game === g));
-  title.textContent = { ttt: "TIC-TAC-TOE", memory: "MEMORY", fishing: "FISHING", catch: "CATCH" }[g];
+  title.textContent = TX("t." + g);
   const inApp = g === "fishing" || g === "catch";
   board.hidden = inApp; shot.hidden = !inApp;
-  again.textContent = inApp ? "Get the app" : "Play again";
+  again.textContent = inApp ? TX("getapp") : TX("again");
   if (inApp) {
     document.getElementById("arenaImg").src = g === "fishing" ? "img/screen-fish.png?v=isl2" : "img/screen-catch.png?v=isl2";
-    score.textContent = "in the app";
+    score.textContent = TX("g.app");
     arenaBot.say(g === "fishing" ? "drop" : "star", 2);
   } else if (g === "ttt") tttStart();
   else memStart();
@@ -148,7 +148,7 @@ function tttStart() {
   }
   tttScore();
 }
-function tttScore() { score.textContent = `You ${wins.you} · Pixel ${wins.bot}`; }
+function tttScore() { score.textContent = TX("score", wins.you, wins.bot); }
 function tttPaint(line = []) {
   [...board.children].forEach((c, i) => {
     c.textContent = T[i]; c.classList.toggle("o", T[i] === "O"); c.classList.toggle("win", line.includes(i));
@@ -206,9 +206,9 @@ function memLight(i, ms = 380) {
 }
 function memNext() {
   seq.push(Math.floor(Math.random() * 9)); pos = 0; showing = true;
-  score.textContent = `Round ${seq.length} · watch…`;
+  score.textContent = TX("mem.watch", seq.length);
   seq.forEach((i, k) => setTimeout(() => { memLight(i); window.SFX && SFX.play("mem", i); }, 700 + k * 560));
-  setTimeout(() => { showing = false; score.textContent = `Round ${seq.length} · your turn`; }, 700 + seq.length * 560);
+  setTimeout(() => { showing = false; score.textContent = TX("mem.turn", seq.length); }, 700 + seq.length * 560);
 }
 function memTap(i) {
   if (showing || memOver || game !== "memory") return;
@@ -216,7 +216,7 @@ function memTap(i) {
   if (i === seq[pos]) window.SFX && SFX.play("mem", i);
   if (i !== seq[pos]) {
     window.SFX && SFX.play("miss"); memOver = true; memBest = Math.max(memBest, seq.length - 1);
-    score.textContent = `Round ${seq.length} · best ${memBest}`;
+    score.textContent = TX("mem.best", seq.length, memBest);
     arenaBot.feel("closed", "frown", 1.6); arenaBot.say("ask", 1.6);
     return;
   }
@@ -237,7 +237,7 @@ document.querySelectorAll(".pbtn, .card").forEach((b) => b.addEventListener("cli
 }));
 document.querySelectorAll(".links a").forEach((a) => a.addEventListener("mouseenter", () => window.SFX && SFX.play("blip")));
 const snd = document.getElementById("sound");
-const sndPaint = () => { snd.classList.toggle("off", !SFX.on); snd.setAttribute("aria-pressed", SFX.on); snd.title = SFX.on ? "Sound on" : "Sound off"; };
+const sndPaint = () => { snd.classList.toggle("off", !SFX.on); snd.setAttribute("aria-pressed", SFX.on); snd.title = SFX.on ? TX("snd.on") : TX("snd.off"); };
 snd.addEventListener("click", () => { SFX.toggle(); sndPaint(); SFX.play("click"); });
 sndPaint();
 
