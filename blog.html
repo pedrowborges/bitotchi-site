@@ -20,7 +20,9 @@
 .post ul { padding-left: 22px; margin: 0 0 10px; }
 .post a { color: var(--pink); }
 .post img { width: 100%; height: auto; margin: 6px 0 12px; image-rendering: auto; }
-@media (max-width: 600px) { .blog { margin-top: 100px; } .blog > h1 { font-size: 48px; } .post { padding: 22px 20px; } .post h2 { font-size: 30px; } }
+.post h3 { font: 28px/1 "Jersey 10", monospace; color: var(--pink); margin: 22px 0 8px; }
+.post .cover { display: block; width: calc(100% + 68px); max-width: none; margin: -28px -34px 22px; }   /* flush with the box edges */
+@media (max-width: 600px) { .blog { margin-top: 100px; } .blog > h1 { font-size: 48px; } .post { padding: 22px 20px; } .post .cover { width: calc(100% + 40px); margin: -22px -20px 18px; } .post h2 { font-size: 30px; } }
 body { min-height: 100vh; display: flex; flex-direction: column; }   /* footer at the bottom on short pages */
 body > main { flex: 1 0 auto; }
 </style>
@@ -39,11 +41,32 @@ body > main { flex: 1 0 auto; }
        An image: put the file in img/ and add <img src="img/your-file.png" alt="what it shows"> inside the article. -->
 
   <article class="post pbox" id="hello">
+    <img class="cover" src="img/news-hello.png" alt="A Bitegg on the Meadow island under the BITOTCHI title">
     <div class="date">December 14, 2026</div>
-    <h2>Hello from Bitotchi!</h2>
-    <p>Bitotchi has a home: bitotchi.com. It's a tiny pixel pet that lives on your desktop and your phone. Care for it, focus with it, plan your day and play together.</p>
-    <p>The game and this website now speak six languages: English, Portuguese, Spanish, Japanese, Chinese and Korean.</p>
-    <p>More news soon. Your Bitbot is waiting!</p>
+    <h2>Meet Bitotchi</h2>
+    <p>Bitotchi is a tiny pixel pet that lives on a floating island on your desktop and on your phone. You watch it, it watches you! Hatch your Bitbot, keep it happy, focus with it, plan your day and play together.</p>
+
+    <h3>Key features</h3>
+    <ul>
+      <li><b>A pet on your desktop.</b> Its island floats over your other windows while you work, on Mac and Windows.</li>
+      <li><b>Care for it.</b> Your Bitbot gets hungry, thirsty and low on charge. Each race has its favourite food and drink, and some need warmth, a bath or a bit of sun.</li>
+      <li><b>Focus together.</b> Start a focus session and your Bitbot plays with its toy while you work. It earns XP with you.</li>
+      <li><b>Plan your day.</b> Your tasks and your Google Calendar on one timeline. Before something starts, your Bitbot holds up a sign, and every task you finish earns XP.</li>
+      <li><b>Play together.</b> Four mini games side by side with your Bitbot: Memory, Tic-tac-toe, Fishing and an endless Catch.</li>
+      <li><b>Make it yours.</b> Four races (Sprout, Ember, Drip and Volt), skins, shaders, toys, ornaments and island biomes in the Shop.</li>
+    </ul>
+
+    <h3>And also</h3>
+    <ul>
+      <li>Seasons with their own weather and seasonal items.</li>
+      <li>Reminders and notifications, so your Bitbot can call you.</li>
+      <li>Optional Google sign-in to sync your save between your devices.</li>
+      <li>Six languages: English, Portuguese, Spanish, Japanese, Chinese and Korean.</li>
+      <li>No ads, no tracking, no account needed.</li>
+    </ul>
+
+    <h3>Platforms</h3>
+    <p>Mac and Windows. iPhone coming soon.</p>
   </article>
 </main>
 
