@@ -18,7 +18,7 @@
     "nav.play": ["Play", "Jogar", "Jugar", "あそぶ", "玩耍", "놀기"],
     "nav.yours": ["Yours", "Seu", "Tuyo", "じぶん流", "专属", "나만의"],
     download: ["Download", "Baixar", "Descargar", "ダウンロード", "下载", "다운로드"],
-    intro: ["A tiny pixel pet<br>for your desktop and your phone", "Um Pixel Pet<br>para seu desktop e celular", "Una mascota pixelada<br>para tu escritorio y tu móvil", "デスクトップとスマホの<br>小さなピクセルペット", "为你的电脑和手机<br>准备的像素小宠物", "데스크톱과 휴대폰을 위한<br>작은 픽셀 펫"],
+    intro: ["A tiny pixel pet<br>for your desktop and phone", "Um Pixel Pet<br>para seu desktop e celular", "Una pequeña mascota pixelada<br>para tu escritorio y móvil", "小さなピクセルペット<br>デスクトップとスマホに", "一只像素小宠物<br>为你的电脑和手机", "작은 픽셀 펫<br>데스크톱과 휴대폰을 위한"],
     tagline: ["You watch it,<br><em>it watches you!</em>", "Você cuida dele,<br><em>ele cuida de você!</em>", "Tú lo cuidas,<br><em>¡él te cuida a ti!</em>", "あなたが見守り、<br><em>あなたを見守る！</em>", "你守护它，<br><em>它也守护你！</em>", "당신이 돌보면,<br><em>그도 당신을 돌봐요!</em>"],
     how: ["How it works", "Como funciona", "Cómo funciona", "あそびかた", "怎么玩", "이용 방법"],
     "care.ghost": ["CARE", "CUIDAR", "CUIDAR", "お世話", "照顾", "돌보기"],
