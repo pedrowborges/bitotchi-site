@@ -239,6 +239,8 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 .wait-ok { margin: 14px 0 0; color: #3ea688; }
 
 .foot { display: flex; justify-content: space-between; padding: 26px 28px; color: var(--mute); font-size: 18px; border-top: 3px solid var(--shade); }
+.foot-brand { display: flex; align-items: center; gap: 8px; }
+.foot-brand img { display: block; height: 24px; width: auto; }   /* Woltan Games logo, left of the copyright */
 .foot nav { display: flex; gap: 26px; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--pink); }
