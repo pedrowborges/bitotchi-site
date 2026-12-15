@@ -173,6 +173,16 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 .card canvas { width: 90px; height: 90px; }
 .card b { font: 26px/1 "Jersey 10", var(--cjk); font-weight: 400; }
 .card small { color: var(--mute); font-size: 16px; }
+/* phones: the four cards in one row you swipe sideways, instead of a tall stack */
+@media (max-width: 700px) {
+  .cards { flex-wrap: nowrap; justify-content: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -6vw 40px; padding: 8px 6vw 14px; scroll-padding: 0 6vw; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 136px; width: 136px; padding: 14px 8px 12px; scroll-snap-align: start; }
+  .card canvas { width: 64px; height: 64px; }
+  .card b { font-size: 22px; }
+  .card:hover { transform: none; }
+}
 .arena { position: relative; z-index: 2; width: min(420px, 92vw); margin: 0 auto; padding: 22px 24px 30px; }
 .arena-top { display: flex; justify-content: space-between; align-items: baseline; }
 .arena-title { font-size: 34px; color: var(--pink); }
