@@ -145,6 +145,7 @@ h1, h2, .logo, .num, .ghost, .arena-title { font-family: "Jersey 10", var(--cjk)
 .num { display: block; font-size: 30px; color: var(--pink); }
 h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; color: var(--ink); }
 .copy p, .games-head p { margin: 0; color: var(--mute); font-size: 22px; }
+.copy p + p { margin-top: 14px; }
 .phones { position: relative; width: 470px; height: 650px; }
 .phones .phone { position: absolute; left: 0; top: 0; }
 .phones .phone.back { left: 170px; top: 60px; transform: scale(.9); transform-origin: top left; }

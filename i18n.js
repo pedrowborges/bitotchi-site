@@ -39,6 +39,7 @@
       "집중을 시작하면 당신이 일하는 동안 Bitbot은 장난감을 갖고 놀아요. 휴대폰을 기울이면 미끄러지지만, 언제나 돌아와요."],
     "plan.ghost": ["PLAN", "PLANO", "PLAN", "計画", "计划", "계획"],
     "plan.h": ["Plan<br>your day", "Planeje<br>seu dia", "Planea<br>tu día", "一日を<br>計画", "规划<br>你的一天", "하루를<br>계획해요"],
+    "plan.google": ["Connecting Google is optional. Bitotchi only reads your Google Calendar to show your events and remind you, and syncs your save in your own Google Drive.", "Conectar o Google é opcional. O Bitotchi só lê seu Google Agenda para mostrar seus eventos e lembrar você, e sincroniza seu progresso no seu próprio Google Drive.", "Conectar Google es opcional. Bitotchi solo lee tu Google Calendar para mostrar tus eventos y recordártelos, y sincroniza tu partida en tu propio Google Drive.", "Googleとの連携は任意です。BitotchiはGoogleカレンダーを読み取り、予定の表示とお知らせだけに使います。セーブデータはあなた自身のGoogleドライブで同期されます。", "连接 Google 是可选的。Bitotchi 只会读取你的 Google 日历，用来显示日程和提醒你，并通过你自己的 Google 云端硬盘同步存档。", "Google 연결은 선택 사항이에요. Bitotchi는 일정을 보여 주고 알려 주기 위해 Google 캘린더를 읽기만 하며, 저장 데이터는 내 Google Drive로 동기화해요."],
     "plan.p": ["Your tasks and calendar on one timeline. When something is about to start, your Bitbot holds up a sign, and every task you finish earns XP.",
       "Suas tarefas e sua agenda em uma linha do tempo. Quando algo está para começar, seu Bitbot levanta uma placa, e cada tarefa concluída dá XP.",
       "Tus tareas y tu calendario en una línea de tiempo. Cuando algo está por empezar, tu Bitbot levanta un cartel, y cada tarea que terminas da XP.",
