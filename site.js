@@ -234,7 +234,7 @@ addEventListener("langchange", () => {
 });
 
 /* ---------------- trailer: a picture until it's clicked, then YouTube's player (Portuguese page: the Portuguese trailer) */
-const TRAILER = { en: "eN2n0bQQKZE", pt: "ZS1kSc8ODtA" };
+const TRAILER = { en: "7TY4wvsjomQ", pt: "ZS1kSc8ODtA" };
 const trailerFrame = document.querySelector(".video-frame"), trailerBtn = document.getElementById("trailer");
 const trailerPaint = () => {              // also after a language change: back to the picture, in the new language
   trailerBtn.querySelector("img").src = "img/trailer-" + (LANG === "pt" ? "pt" : "en") + ".png";
