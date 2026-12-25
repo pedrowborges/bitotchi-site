@@ -76,7 +76,7 @@
     "yours.click": ["click a Bitbot to change its look", "clique num Bitbot para mudar o visual", "haz clic en un Bitbot para cambiar su aspecto", "Bitbotをクリックして見た目を変えよう", "点击Bitbot换个造型", "Bitbot을 클릭해 모습을 바꿔 보세요"],
     "get.ghost": ["GET YOURS", "GARANTA O SEU", "CONSIGUE EL TUYO", "手に入れよう", "领取你的", "지금 받기"],
     "get.h": ["Get yours", "Garanta o seu", "Consigue el tuyo", "手に入れよう", "领取你的", "지금 받기"],
-    video: ["Video coming soon", "Vídeo em breve", "Vídeo próximamente", "動画は近日公開", "视频即将推出", "영상 곧 공개"],
+    video: ["Play the trailer", "Ver o trailer", "Ver el tráiler", "トレーラーを再生", "播放预告片", "트레일러 재생"],
     news: ["News", "Novidades", "Novedades", "ニュース", "新闻", "소식"],
     privacy: ["Privacy", "Privacidade", "Privacidad", "プライバシー", "隐私", "개인정보"],
     support: ["Support", "Suporte", "Soporte", "サポート", "支持", "지원"],

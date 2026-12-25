@@ -233,6 +233,24 @@ addEventListener("langchange", () => {
   sndPaint();
 });
 
+/* ---------------- trailer: a picture until it's clicked, then YouTube's player (Portuguese page: the Portuguese trailer) */
+const TRAILER = { en: "eN2n0bQQKZE", pt: "ZS1kSc8ODtA" };
+const trailerFrame = document.querySelector(".video-frame"), trailerBtn = document.getElementById("trailer");
+const trailerPaint = () => {              // also after a language change: back to the picture, in the new language
+  trailerBtn.querySelector("img").src = "img/trailer-" + (LANG === "pt" ? "pt" : "en") + ".png";
+  trailerBtn.setAttribute("aria-label", TX("video"));
+  trailerFrame.replaceChildren(trailerBtn);
+};
+trailerBtn.addEventListener("click", () => {
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + (TRAILER[LANG] || TRAILER.en) + "?autoplay=1&rel=0&playsinline=1&hl=" + LANG;
+  f.title = TX("video"); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  trailerFrame.replaceChildren(f);
+});
+addEventListener("langchange", trailerPaint);
+trailerPaint();
+
 /* ---------------- waitlist (draft: nothing is sent anywhere yet) */
 document.getElementById("wait")?.addEventListener("submit", (e) => {
   e.preventDefault();

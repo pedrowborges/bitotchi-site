@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 
@@ -161,10 +161,10 @@
     <a class="pbtn store" href="#download" aria-disabled="true"><svg class="ico" viewBox="176 356 100 113" aria-hidden="true"><path fill-rule="evenodd" d="M229.27,412.54l-51.37-51.27c-0.59,1.19-0.94,2.65-0.94,4.42v93.72c0,1.79,0.36,3.28,0.97,4.47L229.27,412.54z"/><path fill-rule="evenodd" d="M232.24,409.57l15.82-15.82l-60.32-34.27c-1.71-0.98-3.32-1.44-4.76-1.44c-0.73,0-1.4,0.13-2.02,0.36 L232.24,409.57z"/><path fill-rule="evenodd" d="M270.37,406.43l-18.49-10.51l-16.64,16.64l16.64,16.6l18.49-10.51C276.29,415.3,276.29,409.79,270.37,406.43z"/><path fill-rule="evenodd" d="M232.28,415.54l-51.17,51.19c1.83,0.62,4.12,0.32,6.63-1.1l60.36-34.31L232.28,415.54z"/></svg><b>Google Play</b></a>
     <a class="pbtn pink store" href="#download" aria-disabled="true"><svg class="ico" viewBox="0 0 260 240" aria-hidden="true"><path d="M30,0 H230 L260,48 V60 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 V48 Z"/><path fill-rule="evenodd" d="M20,100 H240 V215 Q240,240 215,240 H45 Q20,240 20,215 Z M70,128 H190 Q216,128 221,158 L229,200 Q233,224 211,224 Q197,224 184,207 L177,198 H83 L76,207 Q63,224 49,224 Q27,224 31,200 L39,158 Q44,128 70,128 Z M130,143 L157,170 H143 V190 H117 V170 H103 Z"/></svg><b>itch.io</b></a>
   </div>
-  <!-- the video (coming): put a <video src="…" controls playsinline poster="…"></video> inside .video-frame -->
+  <!-- the trailer: the picture first; YouTube only loads after a click (site.js, English or Portuguese by the page's language) -->
   <div class="video pbox" id="video">
     <div class="video-frame">
-      <div class="video-soon"><span class="play" aria-hidden="true"></span><span data-i18n="video">Video coming soon</span></div>
+      <button class="video-play" id="trailer" type="button" aria-label="Play the trailer"><img src="img/trailer-en.png" alt="" width="1920" height="1080" loading="lazy"><span class="play" aria-hidden="true"></span></button>
     </div>
   </div>
   <!-- waitlist: hidden for now (put it back when it sends somewhere)
@@ -185,9 +185,9 @@
   <nav><a href="blog.html" data-i18n="news">News</a><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="#" data-i18n="support">Support</a><a href="terms.html" data-i18n="terms">Terms</a></nav>
 </footer>
 
-<script src="i18n.js?v=10"></script>
+<script src="i18n.js?v=11"></script>
 <script src="sfx.js?v=1"></script>
 <script src="bitbot.js?v=8"></script>
-<script src="site.js?v=12"></script>
+<script src="site.js?v=13"></script>
 </body>
 </html>
