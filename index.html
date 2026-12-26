@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 
@@ -164,7 +164,7 @@
   <!-- the trailer: the picture first; YouTube only loads after a click (site.js, English or Portuguese by the page's language) -->
   <div class="video pbox" id="video">
     <div class="video-frame">
-      <button class="video-play" id="trailer" type="button" aria-label="Play the trailer"><img src="img/trailer-en.png" alt="" width="1920" height="1080" loading="lazy"><span class="play" aria-hidden="true"></span></button>
+      <iframe id="trailer" title="Play the trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
   <!-- waitlist: hidden for now (put it back when it sends somewhere)
@@ -188,6 +188,6 @@
 <script src="i18n.js?v=11"></script>
 <script src="sfx.js?v=1"></script>
 <script src="bitbot.js?v=8"></script>
-<script src="site.js?v=14"></script>
+<script src="site.js?v=15"></script>
 </body>
 </html>
