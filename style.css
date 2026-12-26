@@ -219,6 +219,11 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 .video { position: relative; z-index: 2; width: min(860px, 100%); margin: 0 auto; padding: 12px; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #eef2fb, #fbeef4); overflow: hidden; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+/* YouTube / Instagram / TikTok, under the video (same buttons as Quad Crush's site) */
+.social { position: relative; z-index: 2; display: flex; justify-content: center; gap: 20px; margin-top: 40px; }
+.social .pbtn { width: 58px; min-height: 56px; padding: 0; }
+.social svg { display: block; fill: var(--ink); }
+.social [aria-disabled="true"] { cursor: default; }
 .download h2 { position: relative; z-index: 2; color: var(--pink); text-shadow: .04em .04em 0 var(--pink-l); margin-bottom: 44px; }
 .stores { position: relative; z-index: 2; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 54px; }
 .store { min-width: 210px; min-height: 66px; flex-direction: row; gap: 8px; }   /* as FigCraft: one line, "App Store · soon" */
@@ -242,6 +247,7 @@ h2 { font-size: clamp(58px, 7vw, 92px); line-height: .85; margin-bottom: 18px; c
 .foot nav { display: flex; gap: 26px; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--pink); }
+@media (max-width: 600px) { .foot { flex-direction: column; align-items: center; gap: 16px; } .foot nav { gap: 22px; } }   /* phone: two rows, nothing cut */
 
 /* ------- small screens */
 @media (max-width: 900px) {
