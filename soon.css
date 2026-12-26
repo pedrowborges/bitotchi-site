@@ -1,0 +1,35 @@
+/* "coming soon" page: the name and the message beside the phone; one above the other on small screens */
+.soon { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; position: relative;
+  background: linear-gradient(180deg, #d7ecff 0%, #eee9f8 55%, var(--bg2) 100%); }   /* the game's sky */
+.soon .sky { overflow: hidden; pointer-events: none; }
+.soon .cloud { animation: drift 14s steps(28) infinite alternate; }
+.soon .cloud.small { animation-duration: 20s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-28px); } to { transform: translateX(28px); } }
+.soon header { position: absolute; z-index: 5; top: 18px; right: 24px; }
+.soon main { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(48px, 9vw, 130px); padding: 48px 6vw; }
+.soon .big { position: static; transform: none; }
+.soon .big span { font-size: clamp(110px, 14.5vw, 208px); }
+.soon .tagline { position: static; transform: none; margin: 30px 0 34px; }
+.soon .when { position: relative; overflow: hidden; display: inline-block; margin: 0 3px; padding: 14px 30px 16px; font: clamp(44px, 5vw, 66px)/1 "Jersey 10", var(--cjk); white-space: nowrap;
+  background: linear-gradient(115deg, #ffd6e7 0%, #e8dcff 22%, #d4f3ea 40%, #fff1c2 58%, #ffd9ec 78%, #dcd2ff 100%); background-size: 220% 100%; animation: holo 6s linear infinite;
+  box-shadow: 0 -3px 0 #c48bd8, 0 3px 0 #c48bd8, -3px 0 0 #c48bd8, 3px 0 0 #c48bd8, 0 6px 0 #e2c4ee; }
+.soon:lang(ja) .when, .soon:lang(zh) .when, .soon:lang(ko) .when { font-size: clamp(34px, 4vw, 50px); }
+.soon .where { margin: 20px 0 0; color: var(--mute); }
+.soon .social { justify-content: flex-start; margin: 34px 3px 0; }
+.soon .phone { flex: none; width: clamp(240px, 34vh, 320px); }   /* the footer stays on the first screen */
+.soon .phone img { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); opacity: 0; transition: opacity .5s steps(6); }
+.soon .phone img.on { opacity: 1; }
+.soon .foot { position: relative; z-index: 2; }
+
+@media (max-width: 960px) {
+  .soon main { flex-direction: column; gap: 56px; padding: 96px 6vw 48px; }
+  .soon .name { text-align: center; }
+  .soon .big span { font-size: min(27vw, 190px); }
+  .soon .tagline { margin: 24px 0 30px; font-size: min(10vw, 42px); }
+  .soon .social { justify-content: center; margin-top: 30px; }
+  .soon .phone { width: 260px; }
+  .soon .cloud:nth-child(1) { left: -9% !important; top: 34px !important; }   /* beside the texts, not behind them */
+  .soon .cloud:nth-child(2) { right: -11% !important; top: 640px !important; }
+  .soon .cloud:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .soon .cloud, .soon .when { animation: none; } .soon .phone img { transition: none; } }

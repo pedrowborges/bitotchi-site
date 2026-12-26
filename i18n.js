@@ -77,6 +77,8 @@
     "get.ghost": ["GET YOURS", "GARANTA O SEU", "CONSIGUE EL TUYO", "手に入れよう", "领取你的", "지금 받기"],
     "get.h": ["Get yours", "Garanta o seu", "Consigue el tuyo", "手に入れよう", "领取你的", "지금 받기"],
     video: ["Play the trailer", "Ver o trailer", "Ver el tráiler", "トレーラーを再生", "播放预告片", "트레일러 재생"],
+    "soon.big": ["COMING SOON", "EM BREVE", "PRÓXIMAMENTE", "近日公開", "即将推出", "곧 만나요"],
+    "soon.where": ["for desktop and phone", "para desktop e celular", "para escritorio y móvil", "デスクトップとスマホで", "电脑与手机", "데스크톱과 휴대폰"],
     news: ["News", "Novidades", "Novedades", "ニュース", "新闻", "소식"],
     privacy: ["Privacy", "Privacidade", "Privacidad", "プライバシー", "隐私", "개인정보"],
     support: ["Support", "Suporte", "Soporte", "サポート", "支持", "지원"],

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- "coming soon" page. The full page is index_lancamento.html: on launch day, copy it over this file -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,16 +10,17 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="soon.css?v=3">
 </head>
-<body>
-
-<!-- top bar -->
-<header class="top">
-  <a class="logo" href="#top">BITOTCHI</a>
-  <nav class="links">
-    <a href="#care" data-i18n="nav.care">Care</a><a href="#focus" data-i18n="nav.focus">Focus</a><a href="#plan" data-i18n="nav.plan">Plan</a><a href="#play" data-i18n="nav.play">Play</a><a href="#yours" data-i18n="nav.yours">Yours</a>
-  </nav>
-  <div class="nav-right">
+<body class="soon">
+<div class="sky" aria-hidden="true">
+  <canvas class="cloud" style="left:5%;top:9%"></canvas>
+  <canvas class="cloud" style="right:7%;top:16%"></canvas>
+  <canvas class="cloud small" style="left:40%;top:5%"></canvas>
+  <canvas class="cloud small" style="left:9%;top:80%"></canvas>
+  <canvas class="cloud small" style="right:12%;top:70%"></canvas>
+</div>
+<header>
     <div class="lang">
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">EN</button>
       <ul class="lang-list pbox" id="langList" role="listbox" hidden>
@@ -30,169 +32,36 @@
         <li data-lang="ko" lang="ko" role="option">한국어</li>
       </ul>
     </div>
-    <button class="sound" id="sound" type="button" aria-label="Sound"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="17 15 17 14 16 14 16 13 17 13 17 11 16 11 16 10 17 10 17 9 18 9 18 10 19 10 19 14 18 14 18 15 17 15"/><polygon points="23 10 23 14 22 14 22 16 21 16 21 17 20 17 20 18 19 18 19 17 18 17 18 16 19 16 19 15 20 15 20 14 21 14 21 10 20 10 20 9 19 9 19 8 18 8 18 7 19 7 19 6 20 6 20 7 21 7 21 8 22 8 22 10 23 10"/><path d="m11,2v1h-1v1h-1v1h-1v1h-1v1h-1v1H1v8h5v1h1v1h1v1h1v1h1v1h1v1h3V2h-3Zm1,17h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1H3v-4h4v-1h1v-1h1v-1h1v-1h1v-1h1v14Z"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 8 22 10 21 10 21 11 20 11 20 13 21 13 21 14 22 14 22 16 20 16 20 15 19 15 19 14 18 14 18 15 17 15 17 16 15 16 15 14 16 14 16 13 17 13 17 11 16 11 16 10 15 10 15 8 17 8 17 9 18 9 18 10 19 10 19 9 20 9 20 8 22 8"/><path d="m11,2v1h-1v1h-1v1h-1v1h-1v1h-1v1H1v8h5v1h1v1h1v1h1v1h1v1h1v1h3V2h-3ZM3,10h4v-1h1v-1h1v-1h1v-1h1v-1h1v14h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1H3v-4Z"/></svg></button>
-    <a class="pbtn pink small" href="#download" data-i18n="download">Download</a>
-  </div>
 </header>
 
-<!-- 0 · hero -->
-<section class="hero" id="top">
-  <div class="sky" aria-hidden="true">
-    <canvas class="cloud" data-speed=".15" style="left:6%;top:18%"></canvas>
-    <canvas class="cloud" data-speed=".3" style="right:8%;top:10%"></canvas>
-    <canvas class="cloud small" data-speed=".45" style="left:18%;top:62%"></canvas>
-    <canvas class="cloud small" data-speed=".25" style="right:16%;top:70%"></canvas>
-  </div>
-  <p class="intro" data-speed=".1" data-i18n="intro">A tiny pixel pet<br>for your desktop and phone</p>
-  <h1 class="big" data-speed=".35"><span>BITOTCHI</span></h1>
-  <div class="phone hero-phone" data-speed=".18"><img src="img/screen-care.png?v=isl2" alt="The Bitotchi app on iPhone: need bars, the island and the Shop button"></div>
-  <div class="hero-island" data-speed="-.08">
-    <img src="img/island.png?v=isl2" alt="" class="island-img">
-    <div class="stage island-stage" data-mode="watch" data-races="Volt"></div>
-  </div>
-  <p class="tagline" data-i18n="tagline">You watch it,<br><em>it watches you!</em></p>
-  <a class="scroll-hint" href="#care" data-i18n="how">How it works</a>
-</section>
-
-<!-- 01 · care -->
-<section class="feat" id="care">
-  <div class="ghost right" data-drift="1" data-i18n="care.ghost">CARE</div>
-  <div class="feat-row">
-    <div class="devices">
-      <canvas class="notes" width="400" height="320" data-speed=".05" aria-label="Bitotchi on the desktop: the island floats over a notes editor"></canvas>
-      <div class="phone" data-speed=".14"><img src="img/screen-care.png?v=isl2" alt="Care page: hunger, thirst, charge, Feed and Drink"></div>
-      <div class="desk-isl" data-speed=".09">
-        <div class="chips"><span class="chip xp">★ 1,240 XP</span><span class="chip time">◷ 18:20</span></div>
-        <img src="img/island.png?v=isl2" alt="">
-        <div class="stage desk-stage" data-mode="watch" data-races="Volt"></div>
-        <div class="bars"><i style="--v:72%;--c:#ffb894"></i><i style="--v:45%;--c:#9fd3ff"></i><i style="--v:85%;--c:#e8b830"></i></div>
-      </div>
-    </div>
-    <div class="copy">
-      <span class="num">01.</span>
-      <h2 data-i18n="care.h">Care<br>for it</h2>
-      <p data-i18n="care.p">Your Bitbot gets hungry, thirsty and low on charge. Feed it the food it loves, keep it warm, clean and in the sun, and it grows happy with you.</p>
+<main id="download">
+  <div class="name">
+    <h1 class="big"><span>BITOTCHI</span></h1>
+    <p class="tagline" data-i18n="tagline">You watch it,<br><em>it watches you!</em></p>
+    <p class="when" data-i18n="soon.big">COMING SOON</p>
+    <p class="where" data-i18n="soon.where">for desktop and phone</p>
+    <div class="social">
+      <a class="pbtn" href="https://www.youtube.com/@WoltanStudio" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 12" width="32" height="24" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h12v1h-12zM1 1h14v1h-14zM0 2h16v1h-16zM0 3h6v1h-6zM8 3h8v1h-8zM0 4h6v1h-6zM10 4h6v1h-6zM0 5h6v1h-6zM12 5h4v1h-4zM0 6h6v1h-6zM12 6h4v1h-4zM0 7h6v1h-6zM10 7h6v1h-6zM0 8h6v1h-6zM8 8h8v1h-8zM0 9h16v1h-16zM1 10h14v1h-14zM2 11h12v1h-12z"/></svg></a>
+      <a class="pbtn" role="link" aria-disabled="true" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 14 14" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h10v1h-10zM1 1h12v1h-12zM0 2h2v1h-2zM12 2h2v1h-2zM0 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM0 4h2v1h-2zM5 4h4v1h-4zM12 4h2v1h-2zM0 5h2v1h-2zM4 5h6v1h-6zM12 5h2v1h-2zM0 6h2v1h-2zM4 6h2v1h-2zM8 6h2v1h-2zM12 6h2v1h-2zM0 7h2v1h-2zM4 7h2v1h-2zM8 7h2v1h-2zM12 7h2v1h-2zM0 8h2v1h-2zM4 8h6v1h-6zM12 8h2v1h-2zM0 9h2v1h-2zM5 9h4v1h-4zM12 9h2v1h-2zM0 10h2v1h-2zM12 10h2v1h-2zM0 11h2v1h-2zM12 11h2v1h-2zM1 12h12v1h-12zM2 13h10v1h-10z"/></svg></a>
+      <a class="pbtn" role="link" aria-disabled="true" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 13 14" width="26" height="28" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h3v1h-3zM6 1h3v1h-3zM6 2h4v1h-4zM6 3h6v1h-6zM6 4h7v1h-7zM6 5h7v1h-7zM2 6h3v1h-3zM6 6h3v1h-3zM10 6h3v1h-3zM1 7h4v1h-4zM6 7h3v1h-3zM0 8h5v1h-5zM6 8h3v1h-3zM0 9h3v1h-3zM6 9h3v1h-3zM0 10h3v1h-3zM6 10h3v1h-3zM0 11h3v1h-3zM5 11h4v1h-4zM1 12h7v1h-7zM2 13h5v1h-5z"/></svg></a>
     </div>
   </div>
-  <div class="stage ground" data-mode="follow" data-races="Sprout,baby:Sprout,Drip"></div>
-</section>
-
-<!-- 02 · focus -->
-<section class="feat flip" id="focus">
-  <div class="ghost" data-drift="-1" data-i18n="focus.ghost">FOCUS</div>
-  <div class="feat-row">
-    <div class="copy">
-      <span class="num">02.</span>
-      <h2 data-i18n="focus.h">Focus<br>with it</h2>
-      <p data-i18n="focus.p">Start a focus session and your Bitbot plays with its toy while you work. Tilt your phone and watch it slide away. It always finds its way back.</p>
-    </div>
-    <div class="phones">
-      <div class="phone" data-speed=".12"><img src="img/screen-focus.png" alt="Focus page: a 50 minute timer, toy and sleep time"></div>
-      <div class="phone back" data-speed=".22"><img src="img/screen-play.png?v=isl2" alt="Care page during focus: the Focus timer bar and the Bitbot with its toy"></div>
-    </div>
+  <div class="phone" id="screens">
+    <img src="img/screen-care.png?v=isl2" alt="Care page: hunger, thirst, charge, Feed and Drink" class="on">
+    <img src="img/screen-play.png?v=isl2" alt="Focus: the timer runs while the Bitbot plays">
+    <img src="img/screen-tasks.png?v=3" alt="Tasks page: the day timeline with tasks and calendar events">
+    <img src="img/screen-fish.png?v=isl2" alt="Fishing, one of the mini-games">
+    <img src="img/screen-shop.png?v=isl2" alt="Shop: biomes, toys, skins and shaders">
   </div>
-  <div class="stage ground" data-mode="follow" data-races="Ember,baby:Ember"></div>
-</section>
-
-<!-- 03 · plan -->
-<section class="feat" id="plan">
-  <div class="ghost right" data-drift="1" data-i18n="plan.ghost">PLAN</div>
-  <div class="feat-row">
-    <div class="phone" data-speed=".1"><img src="img/screen-tasks.png?v=3" alt="Tasks page: the day timeline with tasks and calendar events"></div>
-    <div class="copy">
-      <span class="num">03.</span>
-      <h2 data-i18n="plan.h">Plan<br>your day</h2>
-      <p data-i18n="plan.p">Your tasks and calendar on one timeline. When something is about to start, your Bitbot holds up a sign, and every task you finish earns XP.</p>
-      <p data-i18n="plan.google">Connecting Google is optional. Bitotchi only reads your Google Calendar to show your events and remind you, and syncs your save in your own Google Drive.</p>
-    </div>
-  </div>
-  <div class="stage ground" data-mode="follow" data-races="Volt,baby:Drip,Sprout"></div>
-</section>
-
-<!-- 04 · play together -->
-<section class="feat games" id="play">
-  <div class="ghost center" data-drift="-1" data-i18n="play.ghost">PLAY</div>
-  <div class="games-head">
-    <span class="num">04.</span>
-    <h2 data-i18n="play.h">Play together</h2>
-    <p data-i18n="play.p">Four little games, played side by side with your Bitbot. Try two of them right here.</p>
-  </div>
-  <div class="cards">
-    <button class="card" data-game="memory"><canvas data-icon="memory"></canvas><b data-i18n="g.memory">Memory</b><small data-i18n="g.here">play here</small></button>
-    <button class="card" data-game="ttt"><canvas data-icon="ttt"></canvas><b data-i18n="g.ttt">Tic-tac-toe</b><small data-i18n="g.here">play here</small></button>
-    <button class="card" data-game="fishing"><canvas data-icon="fishing"></canvas><b data-i18n="g.fishing">Fishing</b><small data-i18n="g.app">in the app</small></button>
-    <button class="card" data-game="catch"><canvas data-icon="catch"></canvas><b data-i18n="g.catch">Catch</b><small data-i18n="g.app">in the app</small></button>
-  </div>
-  <div class="arena pbox">
-    <div class="arena-top">
-      <span class="arena-title" id="arenaTitle">MEMORY</span>
-      <span class="arena-score" id="arenaScore">You 0 · Pixel 0</span>
-    </div>
-    <div class="arena-bot"><div class="stage" id="arenaStage" data-mode="watch" data-races="Volt"></div></div>
-    <div class="board" id="board"></div>
-    <div class="arena-shot" id="arenaShot" hidden><div class="phone"><img id="arenaImg" src="img/screen-fish.png?v=isl2" alt=""></div></div>
-    <button class="pbtn foil" id="again" data-i18n="again">Play again</button>
-  </div>
-</section>
-
-<!-- 05 · make it yours -->
-<section class="feat flip" id="yours">
-  <div class="ghost" data-drift="1" data-i18n="yours.ghost">YOURS</div>
-  <div class="feat-row">
-    <div class="copy">
-      <span class="num">05.</span>
-      <h2 data-i18n="yours.h">Make it<br>yours</h2>
-      <p data-i18n="yours.p">Four races, each with its own favourite food and drink. Skins, shaders, toys, ornaments and island biomes in the Shop, and seasons with their own weather.</p>
-      <div class="races pbox">
-        <div class="stage races-stage" data-mode="line" data-races="Sprout,Ember,Drip,Volt"></div>
-        <small data-i18n="yours.click">click a Bitbot to change its look</small>
-      </div>
-    </div>
-    <div class="phone" data-speed=".12"><img src="img/screen-shop.png?v=isl2" alt="Shop: biomes, toys, skins and shaders"></div>
-  </div>
-</section>
-
-<!-- download -->
-<section class="download" id="download">
-  <div class="ghost center" data-drift="-1" data-i18n="get.ghost">GET YOURS</div>
-  <h2 data-i18n="get.h">Get yours</h2>
-  <div class="stores">
-    <a class="pbtn store" href="#download" aria-disabled="true"><svg class="ico" viewBox="200 136 86 100" aria-hidden="true"><path fill-rule="evenodd" d="M273.2,189.5c0.1-7.48,4.02-14.39,10.39-18.31c-4.04-5.77-10.56-9.3-17.6-9.52 c-7.41-0.78-14.58,4.43-18.36,4.43c-3.85,0-9.66-4.36-15.91-4.23c-8.23,0.27-15.72,4.84-19.73,12.03 c-8.53,14.77-2.17,36.47,6,48.41c4.09,5.85,8.87,12.37,15.12,12.14c6.12-0.25,8.4-3.9,15.79-3.9c7.31,0,9.46,3.9,15.84,3.75 c6.56-0.1,10.7-5.87,14.64-11.77c2.94-4.17,5.2-8.77,6.7-13.64C278.28,205.6,273.21,197.96,273.2,189.5z M261.16,153.82 c3.58-4.3,5.34-9.82,4.92-15.4c-5.47,0.57-10.52,3.19-14.15,7.32c-3.58,4.08-5.4,9.41-5.04,14.82 C252.42,160.62,257.68,158.13,261.16,153.82L261.16,153.82z"/></svg><b>App Store</b></a>
-    <a class="pbtn store" href="#download" aria-disabled="true"><svg class="ico" viewBox="176 356 100 113" aria-hidden="true"><path fill-rule="evenodd" d="M229.27,412.54l-51.37-51.27c-0.59,1.19-0.94,2.65-0.94,4.42v93.72c0,1.79,0.36,3.28,0.97,4.47L229.27,412.54z"/><path fill-rule="evenodd" d="M232.24,409.57l15.82-15.82l-60.32-34.27c-1.71-0.98-3.32-1.44-4.76-1.44c-0.73,0-1.4,0.13-2.02,0.36 L232.24,409.57z"/><path fill-rule="evenodd" d="M270.37,406.43l-18.49-10.51l-16.64,16.64l16.64,16.6l18.49-10.51C276.29,415.3,276.29,409.79,270.37,406.43z"/><path fill-rule="evenodd" d="M232.28,415.54l-51.17,51.19c1.83,0.62,4.12,0.32,6.63-1.1l60.36-34.31L232.28,415.54z"/></svg><b>Google Play</b></a>
-    <a class="pbtn pink store" href="#download" aria-disabled="true"><svg class="ico" viewBox="0 0 260 240" aria-hidden="true"><path d="M30,0 H230 L260,48 V60 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 a26,26 0 0 1 -52,0 V48 Z"/><path fill-rule="evenodd" d="M20,100 H240 V215 Q240,240 215,240 H45 Q20,240 20,215 Z M70,128 H190 Q216,128 221,158 L229,200 Q233,224 211,224 Q197,224 184,207 L177,198 H83 L76,207 Q63,224 49,224 Q27,224 31,200 L39,158 Q44,128 70,128 Z M130,143 L157,170 H143 V190 H117 V170 H103 Z"/></svg><b>itch.io</b></a>
-  </div>
-  <!-- the trailer: YouTube's player (site.js picks English or Portuguese by the page's language) -->
-  <div class="video pbox" id="video">
-    <div class="video-frame">
-      <iframe id="trailer" title="Play the trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>
-  </div>
-  <div class="social">
-    <a class="pbtn" href="https://www.youtube.com/@WoltanStudio" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 12" width="32" height="24" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h12v1h-12zM1 1h14v1h-14zM0 2h16v1h-16zM0 3h6v1h-6zM8 3h8v1h-8zM0 4h6v1h-6zM10 4h6v1h-6zM0 5h6v1h-6zM12 5h4v1h-4zM0 6h6v1h-6zM12 6h4v1h-4zM0 7h6v1h-6zM10 7h6v1h-6zM0 8h6v1h-6zM8 8h8v1h-8zM0 9h16v1h-16zM1 10h14v1h-14zM2 11h12v1h-12z"/></svg></a>
-    <a class="pbtn" role="link" aria-disabled="true" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 14 14" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h10v1h-10zM1 1h12v1h-12zM0 2h2v1h-2zM12 2h2v1h-2zM0 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM0 4h2v1h-2zM5 4h4v1h-4zM12 4h2v1h-2zM0 5h2v1h-2zM4 5h6v1h-6zM12 5h2v1h-2zM0 6h2v1h-2zM4 6h2v1h-2zM8 6h2v1h-2zM12 6h2v1h-2zM0 7h2v1h-2zM4 7h2v1h-2zM8 7h2v1h-2zM12 7h2v1h-2zM0 8h2v1h-2zM4 8h6v1h-6zM12 8h2v1h-2zM0 9h2v1h-2zM5 9h4v1h-4zM12 9h2v1h-2zM0 10h2v1h-2zM12 10h2v1h-2zM0 11h2v1h-2zM12 11h2v1h-2zM1 12h12v1h-12zM2 13h10v1h-10z"/></svg></a>
-    <a class="pbtn" role="link" aria-disabled="true" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 13 14" width="26" height="28" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h3v1h-3zM6 1h3v1h-3zM6 2h4v1h-4zM6 3h6v1h-6zM6 4h7v1h-7zM6 5h7v1h-7zM2 6h3v1h-3zM6 6h3v1h-3zM10 6h3v1h-3zM1 7h4v1h-4zM6 7h3v1h-3zM0 8h5v1h-5zM6 8h3v1h-3zM0 9h3v1h-3zM6 9h3v1h-3zM0 10h3v1h-3zM6 10h3v1h-3zM0 11h3v1h-3zM5 11h4v1h-4zM1 12h7v1h-7zM2 13h5v1h-5z"/></svg></a>
-  </div>
-  <!-- waitlist: hidden for now (put it back when it sends somewhere)
-  <form class="wait pbox" id="wait">
-    <label for="email">Join the waitlist</label>
-    <div class="wait-row">
-      <input id="email" type="email" required placeholder="you@email.com">
-      <button class="pbtn pink" type="submit">Join</button>
-    </div>
-    <p class="wait-ok" id="waitOk" hidden>You're on the list! Your Bitbot is waiting.</p>
-  </form>
-  -->
-  <div class="stage ground" data-mode="follow" data-races="Sprout,baby:Sprout,Ember,baby:Ember,Drip,baby:Drip,Volt,baby:Volt"></div>
-</section>
+</main>
 
 <footer class="foot">
   <span class="foot-brand"><a class="foot-logo" href="https://woltanstudio.com" target="_blank" rel="noopener" title="Woltan Studio"><img src="img/woltangames.svg" alt="Woltan Games" width="34" height="24"></a><span>© 2026 Bitotchi</span></span>
-  <nav><a href="blog.html" data-i18n="news">News</a><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="#" data-i18n="support">Support</a><a href="terms.html" data-i18n="terms">Terms</a></nav>
+  <nav><a href="blog.html" data-i18n="news">News</a><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="mailto:woltanstudio@gmail.com" data-i18n="support">Support</a><a href="terms.html" data-i18n="terms">Terms</a></nav>
 </footer>
 
-<script src="i18n.js?v=11"></script>
-<script src="sfx.js?v=1"></script>
+<script src="i18n.js?v=12"></script>
 <script src="bitbot.js?v=8"></script>
-<script src="site.js?v=15"></script>
+<script src="soon.js?v=1"></script>
 </body>
 </html>
